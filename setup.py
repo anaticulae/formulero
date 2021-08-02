@@ -45,6 +45,7 @@ if __name__ == "__main__":
         packages=[
             'formulero',
             'formulero.features',
+            'formulero.text',
         ],
         entry_points={
             'console_scripts': ['formulero = formulero.cli:main'],
