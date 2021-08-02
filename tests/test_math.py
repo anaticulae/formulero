@@ -23,7 +23,7 @@ import tests
 def test_extract_math_homework50_page8():
     source = power.HOME050_PDF
     with rawmaker.reader.read(source) as pdf:
-        extracted = formulero.features.text.extract_content(pdf, pages=(8,))
+        extracted = formulero.features.text.extract_content(pdf, pages=8)
 
     formula = utila.select_content(extracted, page=8)
     assert len(formula) == 3  # VALIDATED

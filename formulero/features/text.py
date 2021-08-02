@@ -29,6 +29,7 @@ def extract_content(
     document: pdfminer.pdfdocument.PDFDocument,
     pages: tuple = None,
 ) -> iamraw.PageContentRawFormulas:
+    pages = (pages,) if isinstance(pages, int) else pages
     # use char based approach
     device = formulero.text.math.MathConverter()
     interpreter = pdfminer.pdfinterp.PDFPageInterpreter(device.rsrcmgr, device)

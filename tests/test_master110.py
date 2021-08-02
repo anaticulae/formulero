@@ -30,8 +30,7 @@ def test_extract_math_master110_page28_48():
 def test_extract_math_master110_page29():
     source = power.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
-        extracted = formulero.features.text.extract_content(pdf, pages=(29,))
-
+        extracted = formulero.features.text.extract_content(pdf, pages=29)
     page29 = utila.select_content(extracted, page=29)
     assert len(page29) == 2
     assert page29[0].page == 29
@@ -55,7 +54,7 @@ def test_extract_math_master110_page62_83():
 def test_extract_math_master110_page67():
     source = power.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
-        extracted = formulero.features.text.extract_content(pdf, pages=(67,))
+        extracted = formulero.features.text.extract_content(pdf, pages=67)
 
     formulas = extracted[0].content
     assert len(formulas) == 3
@@ -65,6 +64,6 @@ def test_extract_math_master110_page67():
 def test_extract_math_master110_page59():
     source = power.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
-        extracted = formulero.features.text.extract_content(pdf, pages=(59,))
+        extracted = formulero.features.text.extract_content(pdf, pages=59)
     formulas = extracted[0].content
     assert len(formulas) == 10  # VALIDATED

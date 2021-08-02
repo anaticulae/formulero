@@ -54,7 +54,7 @@ import rawmaker.reader
 def test_extract_math_master116_page_x(page, expected):
     source = power.MASTER116_PDF
     with rawmaker.reader.read(source) as pdf:
-        extracted = formulero.features.text.extract_content(pdf, pages=(page,))
+        extracted = formulero.features.text.extract_content(pdf, pages=page)
     assert extracted
     content = utila.select_content(extracted, page=page)
     raw = raw_formula(content)
@@ -64,7 +64,7 @@ def test_extract_math_master116_page_x(page, expected):
 def test_extract_math_master116_page23_multiple_lines():
     source = power.MASTER116_PDF
     with rawmaker.reader.read(source) as pdf:
-        extracted = formulero.features.text.extract_content(pdf, pages=(23,))
+        extracted = formulero.features.text.extract_content(pdf, pages=23)
     assert extracted
     content = utila.select_content(extracted, page=23)
     raw = raw_formula(content)
