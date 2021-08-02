@@ -6,3 +6,25 @@
 # use or distribution is an offensive act against international law and may
 # be prosecuted under federal law. Its content is company confidential.
 #==============================================================================
+
+import functools
+
+import utilatest
+
+import formulero
+import formulero.cli
+
+#pylint: disable=invalid-name
+run = functools.partial(
+    utilatest.run_command,
+    main=formulero.cli.main,
+    process=formulero.PROCESS,
+    success=True,
+)
+
+failure = functools.partial(
+    utilatest.run_command,
+    main=formulero.cli.main,
+    process=formulero.PROCESS,
+    success=False,
+)
