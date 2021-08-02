@@ -9,21 +9,32 @@
 
 import utila
 
-from formulero import __version__
+import formulero
 
-COMMANDS = []  # add additional commands here
+WORKPLAN = [
+    utila.create_step(
+        'text',
+        [
+            utila.Pattern('*', 'pdf'),
+        ],
+        ('text',),
+    ),
+]
 
 
-@utila.saveme
 def main():
-    parser = utila.create_parser(
-        COMMANDS,
-        version=__version__,
-        config=utila.ParserConfiguration(
-            outputparameter=True,
-            inputparameter=True,
+    utila.featurepack(
+        workplan=WORKPLAN,
+        root=formulero.ROOT,
+        featurepackage='formulero.features',
+        config=utila.FeaturePackConfig(
+            description=formulero.DESCRIPTION,
+            multiprocessed=True,
+            name=formulero.PROCESS,
+            pages=True,
+            profileflag=True,
+            singleinput=True,
+            verboseflag=True,
+            version=formulero.__version__,
         ),
     )
-    args = utila.parse(parser)
-    inputpath, output, _ = utila.sources(args)  # pylint:disable=W0612,W0632
-    return utila.SUCCESS
