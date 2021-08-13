@@ -9,11 +9,11 @@
 
 import power
 import pytest
+import rawmaker.reader
 import serializeraw
 import utila
 
 import formulero.features.text
-import rawmaker.reader
 
 
 def test_extract_math_master110_page28_48():

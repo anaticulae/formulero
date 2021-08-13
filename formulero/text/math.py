@@ -11,9 +11,8 @@ import re
 
 import iamraw
 import pdfminer.layout
-import utila
-
 import rawmaker.converter.basic
+import utila
 
 
 class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):

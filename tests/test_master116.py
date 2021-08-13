@@ -9,11 +9,11 @@
 
 import power
 import pytest
+import rawmaker.reader
 import utila
 import utilatest
 
 import formulero.features.text
-import rawmaker.reader
 
 
 @pytest.mark.parametrize('page, expected', [

@@ -11,11 +11,11 @@ import os
 
 import power
 import pytest
+import rawmaker.reader
 import serializeraw
 import utila
 
 import formulero.features.text
-import rawmaker.reader
 import tests
 
 

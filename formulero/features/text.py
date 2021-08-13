@@ -11,11 +11,11 @@ import iamraw
 import pdfminer.pdfdocument
 import pdfminer.pdfinterp
 import pdfminer.pdfpage
+import rawmaker.reader
 import serializeraw
 import utila
 
 import formulero.text.math
-import rawmaker.reader
 
 
 def work(path: str, pages: tuple = None) -> str:
