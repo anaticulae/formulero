@@ -16,7 +16,7 @@ import rawmaker.reader
 import serializeraw
 import utila
 
-import formulero.text.math
+import formulero.math
 
 
 def work(path: str, pages: tuple = None) -> str:
@@ -33,7 +33,7 @@ def extract_content(
 ) -> iamraw.PageContentRawFormulas:
     pages = (pages,) if isinstance(pages, int) else pages
     # use char based approach
-    device = formulero.text.math.MathConverter(layout=layout)
+    device = formulero.math.MathConverter(layout=layout)
     interpreter = pdfminer.pdfinterp.PDFPageInterpreter(device.rsrcmgr, device)
     # Processing layout
     with utila.SkipCollector(pages) as collector:

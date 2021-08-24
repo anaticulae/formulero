@@ -11,7 +11,7 @@ import rawmaker.reader
 import serializeraw
 
 import formulero.features.text
-import formulero.text.math
+import formulero.math
 
 
 def work(path: str, pages: tuple = None) -> str:
@@ -19,7 +19,7 @@ def work(path: str, pages: tuple = None) -> str:
         formulas = formulero.features.text.extract_content(
             pdf,
             pages=pages,
-            layout=formulero.text.math.ONELINE,
+            layout=formulero.math.ONELINE,
         )
     dumped = serializeraw.dump_rawformulas(formulas)
     return dumped
