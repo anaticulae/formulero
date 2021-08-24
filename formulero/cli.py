@@ -50,6 +50,19 @@ def main():
             profileflag=True,
             singleinput=True,
             verboseflag=True,
+            rename=rename,
             version=formulero.__version__,
         ),
     )
+
+
+def rename(path):
+    if not isinstance(path, str):
+        path = [rename(item) for item in path]
+        return path
+    path = utila.rreplace(
+        path,
+        pattern='formulero__decide_decide',
+        replace='rawmaker__formula_formula',
+    )
+    return path
