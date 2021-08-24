@@ -2,6 +2,17 @@
 
 Every noteable change is logged here.
 
+## v0.2.0
+
+### Feature
+
+* add renaming to avoid breaking rawmaker interface (6c8fd2c788d1)
+* add oneline to decider step (c883e3d40075)
+* add oneline formula step (2ca4814495ff)
+* add oneline config (fbc12e033092)
+* add option to change layout config (b81b02a39348)
+* add decide step to select best formulas (79b256b37c0a)
+
 ## v0.1.0
 
 ### Feature
