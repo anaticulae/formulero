@@ -20,6 +20,9 @@ class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
     def __init__(self, layout=None):
         super().__init__(laparams=layout or LAYOUT)
         self.result = []
+        self.xdiff_max = 35.0
+        if layout == ONELINE:
+            self.xdiff_max = 250.0
 
     def receive_layout(self, ltpage):
         super().receive_layout(ltpage)
@@ -29,11 +32,13 @@ class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
             if not rendered:
                 continue
             content.extend(rendered)
-
-        formulas = select_formulas(content, ltpage.pageid)
+        formulas = select_formulas(
+            items=content,
+            pagenumber=ltpage.pageid,
+            xdiff_max=self.xdiff_max,
+        )
         if not formulas:
             return
-
         pageformulas = iamraw.PageContentRawFormula(
             content=formulas,
             page=ltpage.pageid,
@@ -57,18 +62,19 @@ LAYOUT = pdfminer.layout.LAParams(
 )
 
 ONELINE = pdfminer.layout.LAParams(
-    line_overlap=2.0,
-    line_margin=1.0,
-    word_margin=0.0001,
-    char_margin=100.0,
+    boxes_flow=1.0,
+    line_overlap=0.3,
+    line_margin=0.5,
+    # word_margin=0.5,
+    # char_margin=100.0,
     detect_vertical=True,
 )
 
 
-def select_formulas(items, pagenumber: int):
+def select_formulas(items, pagenumber: int, xdiff_max: float = 35.0):
     clustered = utila.same_line_cluster(
         items,
-        max_diff=15,  # TODO: HOLY VALUE
+        max_diff=20,  # TODO: HOLY VALUE
         min_elements=1,
         matcher=lambda x: x[0][3],
     )
@@ -82,17 +88,15 @@ def select_formulas(items, pagenumber: int):
         clustered,
         bounding=bounding,
     )
-
     clustered = [
         item[0] if len(item) == 1 else utila.flatten(item) for item in merged
     ]
-
     result = []
     for cluster in clustered:
         content = cluster[:]
         # sort from left to right by x0
         content = sorted(content, key=lambda x: x[0][0])
-        for group in groupby_xdiff(content):
+        for group in groupby_xdiff(content, xdiff_max=xdiff_max):
             text = ''.join([item[2] for item in group])
             if not isformula(text):
                 continue
@@ -103,14 +107,14 @@ def select_formulas(items, pagenumber: int):
     return result
 
 
-def groupby_xdiff(items, xdiff_max: float = 35.0):  # TODO: HOLY VALUE
+def groupby_xdiff(items, xdiff_max: float = 150.0):  # TODO: HOLY VALUE
     """Split chars in a row which are too wide that there can build a
     formula group."""
     if not items:
         return []
     result = [[items[0]]]
     for char in items[1:]:
-        before = result[-1][-1][0][2]  #x1
+        before = result[-1][-1][0][2]  # x1
         current = char[0][0]  # x0
         if utila.near(before, current, diff=xdiff_max):
             result[-1].append(char)
@@ -132,6 +136,7 @@ def render_pagecontent(item, pagenumber):
     result = []
     lines = item._objs  # pylint:disable=W0212
     if len(lines) > 1:
+        # TODO: HANDLE WITH OTHER ANA
         # multiline could not be a formular
         return None
     content = lines[0]

@@ -20,6 +20,13 @@ WORKPLAN = [
         ('text',),
     ),
     utila.create_step(
+        'oneline',
+        [
+            utila.Pattern('*', 'pdf'),
+        ],
+        ('oneline',),
+    ),
+    utila.create_step(
         'decide',
         [
             utila.ResultFile(producer='formulero', name='text_text'),

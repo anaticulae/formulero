@@ -20,7 +20,6 @@ def test_extract_math_master110_page28_48():
     source = power.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=(28, 48))
-
     page28 = utila.select_content(extracted, page=28)
     assert len(page28) == 1
     page48 = utila.select_content(extracted, page=48)
@@ -43,7 +42,6 @@ def test_extract_math_master110_page62_83():
     source = power.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=(62, 83))
-
     dumped = serializeraw.dump_rawformulas(extracted)
     # ensure that loading works correctly
     loaded = serializeraw.load_rawformulas(dumped)

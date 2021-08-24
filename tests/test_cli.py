@@ -8,6 +8,7 @@
 # =============================================================================
 
 import power
+import serializeraw
 import utilatest
 
 import tests
@@ -17,3 +18,12 @@ import tests
 def test_cli_run(testdir, monkeypatch):
     source = power.HOME050_PDF
     tests.run(f'-i {source}', monkeypatch=monkeypatch)
+
+
+def test_master116page23(testdir, monkeypatch):
+    """Detect four formula groups."""
+    source = power.MASTER116_PDF
+    tests.run(f'-i {source} --pages=23 --oneline', monkeypatch=monkeypatch)
+    loaded = serializeraw.load_rawformulas('formulero__oneline_oneline.yaml')
+    instance = loaded[0].content
+    assert len(instance) == 4
