@@ -17,8 +17,8 @@ import utila
 
 class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
 
-    def __init__(self):
-        super().__init__(laparams=LAYOUT)
+    def __init__(self, layout=None):
+        super().__init__(laparams=layout or LAYOUT)
         self.result = []
 
     def receive_layout(self, ltpage):

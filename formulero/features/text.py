@@ -8,6 +8,7 @@
 # =============================================================================
 
 import iamraw
+import pdfminer.layout
 import pdfminer.pdfdocument
 import pdfminer.pdfinterp
 import pdfminer.pdfpage
@@ -28,10 +29,11 @@ def work(path: str, pages: tuple = None) -> str:
 def extract_content(
     document: pdfminer.pdfdocument.PDFDocument,
     pages: tuple = None,
+    layout: pdfminer.layout.LAParams = None,
 ) -> iamraw.PageContentRawFormulas:
     pages = (pages,) if isinstance(pages, int) else pages
     # use char based approach
-    device = formulero.text.math.MathConverter()
+    device = formulero.text.math.MathConverter(layout=layout)
     interpreter = pdfminer.pdfinterp.PDFPageInterpreter(device.rsrcmgr, device)
     # Processing layout
     with utila.SkipCollector(pages) as collector:
