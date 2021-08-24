@@ -56,6 +56,14 @@ LAYOUT = pdfminer.layout.LAParams(
     detect_vertical=True,
 )
 
+ONELINE = pdfminer.layout.LAParams(
+    line_overlap=2.0,
+    line_margin=1.0,
+    word_margin=0.0001,
+    char_margin=100.0,
+    detect_vertical=True,
+)
+
 
 def select_formulas(items, pagenumber: int):
     clustered = utila.same_line_cluster(
