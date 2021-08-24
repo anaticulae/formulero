@@ -30,6 +30,7 @@ WORKPLAN = [
         'decide',
         [
             utila.ResultFile(producer='formulero', name='text_text'),
+            utila.ResultFile(producer='formulero', name='oneline_oneline'),
         ],
         ('decide',),
     ),
