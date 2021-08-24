@@ -19,6 +19,13 @@ WORKPLAN = [
         ],
         ('text',),
     ),
+    utila.create_step(
+        'decide',
+        [
+            utila.ResultFile(producer='formulero', name='text_text'),
+        ],
+        ('decide',),
+    ),
 ]
 
 
