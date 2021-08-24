@@ -10,7 +10,6 @@
 import os
 
 import power
-import pytest
 import rawmaker.reader
 import serializeraw
 import utila
@@ -19,12 +18,10 @@ import formulero.features.text
 import tests
 
 
-@pytest.mark.xfail(reason='improve math parser')
 def test_extract_math_homework50_page8():
     source = power.HOME050_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=8)
-
     formula = utila.select_content(extracted, page=8)
     assert len(formula) == 3  # VALIDATED
 
@@ -38,6 +35,5 @@ def test_dump_and_load_formula(testdir, monkeypatch):
     assert loaded
     assert len(loaded[0].content) == 1
     dumped = serializeraw.dump_rawformulas(loaded)
-
     loadafter = serializeraw.load_rawformulas(dumped)
     assert loadafter == loaded
