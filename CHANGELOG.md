@@ -2,6 +2,12 @@
 
 Every noteable change is logged here.
 
+## v0.2.1
+
+### Feature
+
+* skip table line as valid formula (bc6cb6cc445c)
+
 ## v0.2.0
 
 ### Feature
