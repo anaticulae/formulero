@@ -61,6 +61,7 @@ LAYOUT = pdfminer.layout.LAParams(
     detect_vertical=True,
 )
 
+# TODO: UNITE WITH RAWMAKER?
 ONELINE = pdfminer.layout.LAParams(
     boxes_flow=1.0,
     line_overlap=0.3,
