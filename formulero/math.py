@@ -218,8 +218,12 @@ def no_formula(text: str) -> bool:
     """\
     >>> no_formula('d=1−rmaximalzeDistanz.')
     False
+    >>> no_formula('Fesl (1978) festgestellt werden? ...................... 47')
+    True
     """
     if re.match(NO_FORMULA, text):
+        return True
+    if text.count('.....'):
         return True
     if re.match(r'\([A-Z]\)', text, re.IGNORECASE):
         # (a) (b)
