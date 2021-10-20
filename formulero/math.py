@@ -9,10 +9,17 @@
 
 import re
 
+import configo
 import iamraw
 import pdfminer.layout
 import rawmaker.converter.basic
 import utila
+
+FORMULAS_ELEMENTS_MIN = configo.HV_INT_PLUS(default=20)
+
+GROUPBY_XDIFF_DIFF_MAX = configo.HV_FLOAT_PLUS(default=150.0)
+
+RENDER_PAGECONTENT_ALPHARATE_MAX = configo.HV_PERCENT_PLUS(default=50)
 
 
 class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
@@ -75,7 +82,7 @@ ONELINE = pdfminer.layout.LAParams(
 def select_formulas(items, pagenumber: int, xdiff_max: float = 35.0):
     clustered = utila.same_line_cluster(
         items,
-        max_diff=20,  # TODO: HOLY VALUE
+        max_diff=FORMULAS_ELEMENTS_MIN,
         min_elements=1,
         matcher=lambda x: x[0][3],
     )
@@ -108,7 +115,7 @@ def select_formulas(items, pagenumber: int, xdiff_max: float = 35.0):
     return result
 
 
-def groupby_xdiff(items, xdiff_max: float = 150.0):  # TODO: HOLY VALUE
+def groupby_xdiff(items, xdiff_max: float = GROUPBY_XDIFF_DIFF_MAX):
     """Split chars in a row which are too wide that there can build a
     formula group."""
     if not items:
@@ -145,7 +152,7 @@ def render_pagecontent(item, pagenumber):
         # TODO: REPLACE THIS BAD SELECTOR
         raw = ''.join([char._text for char in content._objs])  # pylint:disable=W0212
         alpharate = token_alpha_rate(raw)
-        if alpharate and alpharate > 0.5:  # TODO: HOLY VALUE
+        if alpharate and alpharate > RENDER_PAGECONTENT_ALPHARATE_MAX:
             # may a list of words
             return None
     # text = content.get_text().strip()
@@ -199,17 +206,22 @@ def isformula(text: str) -> bool:
     return False
 
 
+SPECIAL_RATE_LENGTH_MIN = configo.HV_INT_PLUS(default=22)
+
+SPECIAL_RATE_ALPHARATE_MIN = configo.HV_PERCENT_PLUS(default=80)
+
+
 def special_rate(text: str) -> bool:
     """\
     >>> special_rate('d=1−rmaximalzeDistanz.')
     False
     """
-    if len(text) < 22:  # TODO: HOLY VALUE
+    if len(text) < SPECIAL_RATE_LENGTH_MIN:
         return False
     if '=' in text and '−' in text and utila.parse_numbers(text):
         return False
     alpharate = utila.char_rate(text)
-    if alpharate > 0.8:  # TODO: HOLY VALUE
+    if alpharate > SPECIAL_RATE_ALPHARATE_MIN:
         return True
     return False
 
