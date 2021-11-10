@@ -2,6 +2,16 @@
 
 Every noteable change is logged here.
 
+## v0.2.2
+
+### Feature
+
+* introduce real holy values (3601c7ecf0e2)
+
+### Fix
+
+* remove magic parameter (77221336bc62)
+
 ## v0.2.1
 
 ### Feature
