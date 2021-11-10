@@ -12,9 +12,9 @@ import serializeraw
 import utila
 
 
-def work(text: str, oneline: str, pages: tuple = None) -> str:
-    text = serializeraw.load_rawformulas(text, pages=pages)
-    oneline = serializeraw.load_rawformulas(oneline, pages=pages)
+def work(textx: str, oneliner: str, pages: tuple = None) -> str:
+    text = serializeraw.load_rawformulas(textx, pages=pages)
+    oneline = serializeraw.load_rawformulas(oneliner, pages=pages)
     # decider best
     decided = decide(text, oneline)
     # dump best
