@@ -99,20 +99,32 @@ def select_formulas(items, pagenumber: int, xdiff_max: float = 35.0):
     clustered = [
         item[0] if len(item) == 1 else utila.flatten(item) for item in merged
     ]
-    result = []
+    labels = []
+    formulas = []
     for cluster in clustered:
         content = cluster[:]
         # sort from left to right by x0
         content = sorted(content, key=lambda x: x[0][0])
         for group in groupby_xdiff(content, xdiff_max=xdiff_max):
             text = ''.join([item[2] for item in group])
+            if islabel(text):
+                label = create_formula(group, page=pagenumber)
+                labels.append(label)
+                continue
             if not isformula(text):
                 continue
             formula = create_formula(group, page=pagenumber)
-            result.append(formula)
+            formulas.append(formula)
+    formulas = assign_label(formulas, labels)
     # sort formula top down by y1
-    result.sort(key=lambda x: x.bounding[3])
+    result = sorted(formulas, key=lambda x: x.bounding[3])
     return result
+
+
+def assign_label(formulas, labels):
+    if not labels:
+        return formulas
+    return formulas
 
 
 def groupby_xdiff(items, xdiff_max: float = GROUPBY_XDIFF_DIFF_MAX):
@@ -205,6 +217,20 @@ def isformula(text: str) -> bool:
     if special_rate(text):
         return False
     if math_character(text):
+        return True
+    return False
+
+
+LABEL = utila.compiles(r'^\(\d{1,2}\.\d{1,2}\)')
+
+
+def islabel(text: str) -> bool:
+    """\
+    >>> islabel(' (1.45)')
+    True
+    """
+    text = text.strip()
+    if LABEL.match(text):
         return True
     return False
 
