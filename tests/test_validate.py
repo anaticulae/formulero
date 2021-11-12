@@ -7,6 +7,7 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import functools
 import os
 
 import power
@@ -16,6 +17,7 @@ import utila
 import utilatest
 
 import formulero
+import tests
 
 ARCHIVE = os.path.join(formulero.ROOT, 'tests/expected')
 
@@ -23,13 +25,13 @@ ARCHIVE = os.path.join(formulero.ROOT, 'tests/expected')
 @pytest.mark.parametrize('source, pages', [
     pytest.param(power.DISS143_PDF, '27', id='diss143'),
 ])
-def test_validate(source, pages, testdir):
+def test_validate(source, pages, testdir, monkeypatch):
 
     class Evaluate(utilatest.BaseLiner):
 
         def __init__(self):
             super().__init__(
-                program='formulero',
+                program=functools.partial(tests.run, monkeypatch=monkeypatch),
                 step='',
                 pages=pages,
                 workdir=testdir.tmpdir,
