@@ -45,8 +45,7 @@ def test_extract_math_master110_page62_83():
     dumped = serializeraw.dump_rawformulas(extracted)
     # ensure that loading works correctly
     loaded = serializeraw.load_rawformulas(dumped)
-
-    assert loaded == extracted
+    assert loaded == extracted, 'investigate iamraw/serializeraw converter'
 
 
 def test_extract_math_master110_page67():
