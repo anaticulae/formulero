@@ -132,7 +132,10 @@ def groupby_xdiff(items, xdiff_max: float = GROUPBY_XDIFF_DIFF_MAX):
 
 
 def create_formula(items, page: int = None) -> iamraw.FormulaRaw:
-    chars = [iamraw.MathChar(item[0], item[1], item[2]) for item in items]
+    chars = [
+        iamraw.MathChar(bounding=item[0], size=item[1], value=item[2])
+        for item in items
+    ]
     return iamraw.FormulaRaw(content=chars, page=page)
 
 
