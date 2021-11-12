@@ -7,4 +7,10 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import power
+
+import formulero
+
 pytest_plugins = ['pytester', 'xdist']  # pylint: disable=invalid-name
+
+power.setup(formulero.ROOT)
