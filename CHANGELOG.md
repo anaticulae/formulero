@@ -2,6 +2,13 @@
 
 Every noteable change is logged here.
 
+## v0.3.0
+
+### Feature
+
+* assign labels to math formula (cfd4049beed0)
+* collect labels and add formula/label merge structure (e9a803897833)
+
 ## v0.2.2
 
 ### Feature
