@@ -37,3 +37,15 @@ def test_dump_and_load_formula(testdir, monkeypatch):
     dumped = serializeraw.dump_rawformulas(loaded)
     loadafter = serializeraw.load_rawformulas(dumped)
     assert loadafter == loaded
+
+
+def test_label_diss143page27(testdir, monkeypatch):
+    source = power.DISS143_PDF
+    tests.run(f'-i {source} --text --pages=27', monkeypatch=monkeypatch)
+    # verify
+    formula = os.path.join(testdir.tmpdir, 'formulero__text_text.yaml')
+    loaded = serializeraw.load_rawformulas(formula)[0].content
+    formulas = [formula.raw for formula in loaded]
+    assert len(formulas) == 2
+    assert '(1.1)' in str(formulas)
+    assert '(1.2)' in str(formulas)

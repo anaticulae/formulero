@@ -115,15 +115,33 @@ def select_formulas(items, pagenumber: int, xdiff_max: float = 35.0):
                 continue
             formula = create_formula(group, page=pagenumber)
             formulas.append(formula)
-    formulas = assign_label(formulas, labels)
-    # sort formula top down by y1
-    result = sorted(formulas, key=lambda x: x.bounding[3])
+    result = assign_label(formulas, labels)
     return result
+
+
+FORMULA_LABEL_DIFF_MAX = configo.HV_FLOAT_PLUS(default=4.0)
 
 
 def assign_label(formulas, labels):
     if not labels:
         return formulas
+    # sort formula top down by y1
+    formulas = sorted(formulas, key=lambda x: x.bounding[3])
+    labels = sorted(labels, key=lambda x: x.bounding[3])
+    for formula in formulas:
+        expected = (formula.bounding[1], formula.bounding[3])
+        for label in labels:
+            current = (label.bounding[1] + label.bounding[3]) / 2
+            if not utila.isinside(
+                    current,
+                    expected[0],
+                    expected[1],
+                    maxdiff=FORMULA_LABEL_DIFF_MAX,
+            ):
+                continue
+            formula.label = label.raw
+            formula.label_bounding = label.bounding
+            break
     return formulas
 
 
