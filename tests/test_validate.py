@@ -24,6 +24,7 @@ ARCHIVE = os.path.join(formulero.ROOT, 'tests/expected')
 
 @pytest.mark.parametrize('source, pages', [
     pytest.param(power.DISS143_PDF, '27', id='diss143'),
+    pytest.param(power.HOME050_PDF, '31', id='home50'),
 ])
 def test_validate(source, pages, testdir, monkeypatch):
 
