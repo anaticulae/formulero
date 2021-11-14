@@ -248,6 +248,10 @@ LABEL = utila.compiles(r"""
     \)
 """)
 
+LABEL_SIMPLE = utila.compiles(r"""
+    \d{1,2}[ ]?\-[ ]?\d{1,3}
+""")
+
 
 def islabel(text: str) -> bool:
     """\
@@ -255,9 +259,13 @@ def islabel(text: str) -> bool:
     True
     >>> islabel('(GL.1)')
     True
+    >>> islabel('10-23')
+    True
     """
     text = text.strip()
     if LABEL.match(text):
+        return True
+    if LABEL_SIMPLE.match(text):
         return True
     return False
 
