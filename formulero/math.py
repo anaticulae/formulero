@@ -141,6 +141,8 @@ def assign_label(formulas, labels):
                 continue
             formula.label = label.raw
             formula.label_bounding = label.bounding
+            # do not assign label twice
+            labels.remove(label)
             break
     return formulas
 
