@@ -239,12 +239,21 @@ def isformula(text: str) -> bool:
     return False
 
 
-LABEL = utila.compiles(r'^\(\d{1,2}\.\d{1,2}\)')
+LABEL = utila.compiles(r"""
+    \(
+        (
+            GL\.\d{1,2}|
+            \d{1,2}\.\d{1,2}
+        )
+    \)
+""")
 
 
 def islabel(text: str) -> bool:
     """\
     >>> islabel(' (1.45)')
+    True
+    >>> islabel('(GL.1)')
     True
     """
     text = text.strip()
