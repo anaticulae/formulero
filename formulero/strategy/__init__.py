@@ -1,0 +1,126 @@
+# =============================================================================
+# C O P Y R I G H T
+# -----------------------------------------------------------------------------
+# Copyright (c) 2021 by Helmut Konrad Fahrendholz. All rights reserved.
+# This file is property of Helmut Konrad Fahrendholz. Any unauthorized copy,
+# use or distribution is an offensive act against international law and may
+# be prosecuted under federal law. Its content is company confidential.
+# =============================================================================
+
+import re
+
+import configo
+import utila
+
+SPECIAL_RATE_LENGTH_MIN = configo.HV_INT_PLUS(default=22)
+
+SPECIAL_RATE_ALPHARATE_MIN = configo.HV_PERCENT_PLUS(default=80)
+
+NO_FORMULA = r'\([ ]{0,2}\d{1,2}[ ]{0,2}\.[ ]{0,2}\d{1,2}[ ]{0,2}\)'
+
+
+def isformula(text: str) -> bool:
+    """\
+    >>> isformula('Samples sind und ∆t die Samplingperiode')
+    False
+    >>> isformula('A^2+B^2 = C^')
+    True
+    >>> isformula('(3 .5 )')
+    False
+    >>> isformula('(a)')
+    False
+    >>> isformula('d=1maximalzeDistanz')
+    True
+    >>> isformula('d=1−rmaximalzeDistanz.')
+    True
+    >>> isformula('+41;1[3;0+1;2][0;3+2;1')
+    True
+    """
+    text = text.strip()
+    if no_formula(text):
+        return False
+    if special_rate(text):
+        return False
+    if math_character(text):
+        return True
+    return False
+
+
+LABEL = utila.compiles(r"""
+    \(
+        (
+            GL\.\d{1,2}|
+            \d{1,2}\.\d{1,2}
+        )
+    \)
+""")
+
+LABEL_SIMPLE = utila.compiles(r"""
+    \d{1,2}[ ]?\-[ ]?\d{1,3}
+""")
+
+
+def islabel(text: str) -> bool:
+    """\
+    >>> islabel(' (1.45)')
+    True
+    >>> islabel('(GL.1)')
+    True
+    >>> islabel('10-23')
+    True
+    """
+    text = text.strip()
+    if LABEL.match(text):
+        return True
+    if LABEL_SIMPLE.match(text):
+        return True
+    return False
+
+
+def special_rate(text: str) -> bool:
+    """\
+    >>> special_rate('d=1−rmaximalzeDistanz.')
+    False
+    """
+    if len(text) < SPECIAL_RATE_LENGTH_MIN:
+        return False
+    if '=' in text and '−' in text and utila.parse_numbers(text):
+        return False
+    alpharate = utila.char_rate(text)
+    if alpharate > SPECIAL_RATE_ALPHARATE_MIN:
+        return True
+    return False
+
+
+def no_formula(text: str) -> bool:
+    """\
+    >>> no_formula('d=1−rmaximalzeDistanz.')
+    False
+    >>> no_formula('Fesl (1978) festgestellt werden? ...................... 47')
+    True
+    """
+    if re.match(NO_FORMULA, text):
+        return True
+    if text.count('.....'):
+        return True
+    if re.match(r'\([A-Z]\)', text, re.IGNORECASE):
+        # (a) (b)
+        return True
+    return False
+
+
+def math_character(text: str) -> bool:  # pylint:disable=too-many-return-statements
+    if '=' in text:
+        return True
+    if '(' in text and ')' in text:
+        return True
+    if '·' in text:
+        return True
+    if '∆' in text:
+        return True
+    if '≤' in text:
+        return True
+    if text.count('+') >= 2:
+        # do not detect + list as formula
+        return True
+    return False

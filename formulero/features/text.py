@@ -30,10 +30,14 @@ def extract_content(
     document: pdfminer.pdfdocument.PDFDocument,
     pages: tuple = None,
     layout: pdfminer.layout.LAParams = None,
+    merge_strategy: callable = None,
 ) -> iamraw.PageContentRawFormulas:
     pages = (pages,) if isinstance(pages, int) else pages
     # use char based approach
-    device = formulero.math.MathConverter(layout=layout)
+    device = formulero.math.MathConverter(
+        layout=layout,
+        merge_strategy=merge_strategy,
+    )
     interpreter = pdfminer.pdfinterp.PDFPageInterpreter(device.rsrcmgr, device)
     # Processing layout
     with utila.SkipCollector(pages) as collector:
