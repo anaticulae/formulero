@@ -27,3 +27,10 @@ ONELINE = pdfminer.layout.LAParams(
     # char_margin=100.0,
     detect_vertical=True,
 )
+
+VSPACE = pdfminer.layout.LAParams(
+    boxes_flow=0.5,
+    line_overlap=0.05,
+    char_margin=100.0,
+    detect_vertical=True,
+)

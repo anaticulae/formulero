@@ -108,6 +108,13 @@ def render_pagecontent(item, pagenumber):
     return result
 
 
+def render_noconvert(item):
+    if not isinstance(item, pdfminer.layout.LTTextContainer):
+        # Figure, line, etc.
+        return None
+    return item
+
+
 def token_alpha_rate(text: str) -> float:
     if not text or not text.strip():
         return None

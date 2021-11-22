@@ -13,6 +13,7 @@ import rawmaker.reader
 import utila
 import utilatest
 
+import formulero.config
 import formulero.features.text
 import tests
 
