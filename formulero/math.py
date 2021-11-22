@@ -19,7 +19,7 @@ import formulero.strategy.cluster
 
 class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
 
-    def __init__(self, layout=None, merge_strategy=None):
+    def __init__(self, layout=None, merge_strategy=None, layout_resolve=None):
         super().__init__(laparams=layout or formulero.config.NORMAL)
         self.result = []
         self.xdiff_max = 35.0
@@ -28,12 +28,19 @@ class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
         if merge_strategy is None:
             merge_strategy = formulero.strategy.cluster.select_formulas
         self.merge_strategy = merge_strategy
+        if layout_resolve is None:
+            layout_resolve = render_pagecontent
+        self.layout_resolve = layout_resolve
 
     def receive_layout(self, ltpage):
         super().receive_layout(ltpage)
         content = []
         for item in ltpage:
-            rendered = render_pagecontent(item, pagenumber=ltpage.pageid)
+            rendered = utila.pass_required(
+                self.layout_resolve,
+                item=item,
+                pagenumber=ltpage.pageid,
+            )
             if not rendered:
                 continue
             content.extend(rendered)
