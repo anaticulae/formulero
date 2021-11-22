@@ -15,7 +15,7 @@ import formulero.strategy
 
 FORMULAS_ELEMENTS_MIN = configo.HV_INT_PLUS(default=20)
 
-GROUPBY_XDIFF_DIFF_MAX = configo.HV_FLOAT_PLUS(default=150.0)
+GROUPBY_XDIFF_MAX = configo.HV_FLOAT_PLUS(default=150.0)
 
 FORMULA_LABEL_DIFF_MAX = configo.HV_FLOAT_PLUS(default=4.0)
 
@@ -60,7 +60,7 @@ def select_formulas(items, pagenumber: int, xdiff_max: float = 35.0):
     return result
 
 
-def groupby_xdiff(items, xdiff_max: float = GROUPBY_XDIFF_DIFF_MAX):
+def groupby_xdiff(items, xdiff_max: float = GROUPBY_XDIFF_MAX):
     """Split chars in a row which are too wide that there can build a
     formula group."""
     if not items:
