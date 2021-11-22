@@ -7,10 +7,7 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
-
 import power
-import serializeraw
 
 import tests
 
@@ -20,10 +17,5 @@ def test_diss272_formula_load(testdir, monkeypatch):
     one char long."""
     # TODO: REMOVE THIS TEST AFTER FIXING FORMULA PARSER
     # TODO: REMOVE UTILA PARSE_TUPLE PATCH LATER
-    cmd = f'-i {power.DISS272_PDF} --text --pages=201'
-    tests.run(cmd, monkeypatch=monkeypatch)
-    # verify
-    source = os.path.join(testdir.tmpdir, 'formulero__text_text.yaml')
-    loaded = serializeraw.load_rawformulas(source)
-    loaded = loaded[0].content
+    loaded = tests.text(power.DISS272_PDF, 201, monkeypatch=monkeypatch)
     assert len(loaded) > 10

@@ -9,6 +9,8 @@
 
 import functools
 
+import serializeraw
+import utila
 import utilatest
 
 import formulero
@@ -28,3 +30,19 @@ failure = functools.partial(
     process=formulero.PROCESS,
     success=False,
 )
+
+
+def oneline(source: str, pages: str, monkeypatch, flat: bool = True):
+    run(f'-i {source} --pages={pages} --oneline', monkeypatch=monkeypatch)
+    result = serializeraw.load_rawformulas('formulero__oneline_oneline.yaml')
+    if flat:
+        result = utila.flatten_content(result)
+    return result
+
+
+def text(source: str, pages: str, monkeypatch, flat: bool = True):
+    run(f'-i {source} --pages={pages} --text', monkeypatch=monkeypatch)
+    result = serializeraw.load_rawformulas('formulero__text_text.yaml')
+    if flat:
+        result = utila.flatten_content(result)
+    return result
