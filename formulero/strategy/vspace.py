@@ -12,7 +12,6 @@ import utila
 
 import formulero.config
 import formulero.math
-import formulero.strategy
 import formulero.strategy.cluster
 
 

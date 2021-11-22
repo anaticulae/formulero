@@ -12,30 +12,44 @@ import serializeraw
 import utila
 
 
-def work(textx: str, oneliner: str, pages: tuple = None) -> str:
-    text = serializeraw.load_rawformulas(textx, pages=pages)
+def work(
+    oneliner: str,
+    textx: str,
+    spacer: str,
+    pages: tuple = None,
+) -> str:
     oneline = serializeraw.load_rawformulas(oneliner, pages=pages)
+    text = serializeraw.load_rawformulas(textx, pages=pages)
+    vspace = serializeraw.load_rawformulas(spacer, pages=pages)
     # decider best
-    decided = decide(text, oneline)
+    decided = decide(oneline, text, vspace)
     # dump best
     dumped = serializeraw.dump_rawformulas(decided)
     return dumped
 
 
-def decide(text, oneline) -> iamraw.PageContentRawFormulas:
+def decide(oneline, text, vspace) -> iamraw.PageContentRawFormulas:
     result = []
-    for page, (txt, one) in utila.sync_pages((text, oneline)):
-        # determine count
-        txt_count = len(txt.content) if txt else 0
-        one_count = len(one.content) if one else 0
-        # select best
-        if one_count > txt_count:
-            content = one.content
-        else:
-            content = txt.content
+    for page, (txt, one, vsp) in utila.sync_pages((text, oneline, vspace)):
+        data = txt, one, vsp
+        content = bestone(data)
         current = iamraw.PageContentRawFormula(
             page=page,
             content=list(content),
         )
         result.append(current)
     return result
+
+
+def bestone(items):
+    if not items:
+        return None
+    best, value = -1, None
+    for item in items:
+        if not item or not item.content:
+            continue
+        count = len(item.content)
+        if count > best:
+            best = count
+            value = item.content
+    return value

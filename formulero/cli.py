@@ -27,10 +27,18 @@ WORKPLAN = [
         ('oneline',),
     ),
     utila.create_step(
+        'vspace',
+        [
+            utila.Pattern('*', 'pdf'),
+        ],
+        ('vspace',),
+    ),
+    utila.create_step(
         'decide',
         [
-            utila.ResultFile(producer='formulero', name='text_text'),
             utila.ResultFile(producer='formulero', name='oneline_oneline'),
+            utila.ResultFile(producer='formulero', name='text_text'),
+            utila.ResultFile(producer='formulero', name='vspace_vspace'),
         ],
         ('decide',),
     ),
