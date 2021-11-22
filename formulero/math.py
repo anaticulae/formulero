@@ -13,16 +13,17 @@ import pdfminer.layout
 import rawmaker.converter.basic
 import utila
 
+import formulero.config
 import formulero.strategy.cluster
 
 
 class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
 
     def __init__(self, layout=None, merge_strategy=None):
-        super().__init__(laparams=layout or LAYOUT)
+        super().__init__(laparams=layout or formulero.config.NORMAL)
         self.result = []
         self.xdiff_max = 35.0
-        if layout == ONELINE:
+        if layout == formulero.config.ONELINE:
             self.xdiff_max = 250.0
         if merge_strategy is None:
             merge_strategy = formulero.strategy.cluster.select_formulas
@@ -56,25 +57,6 @@ class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
         self.result.clear()
         return result
 
-
-# TODO: VERIFY THIS CONFIG
-LAYOUT = pdfminer.layout.LAParams(
-    line_overlap=0.3,
-    line_margin=0.001,
-    word_margin=0.0001,
-    char_margin=5.0,
-    detect_vertical=True,
-)
-
-# TODO: UNITE WITH RAWMAKER?
-ONELINE = pdfminer.layout.LAParams(
-    boxes_flow=1.0,
-    line_overlap=0.3,
-    line_margin=0.5,
-    # word_margin=0.5,
-    # char_margin=100.0,
-    detect_vertical=True,
-)
 
 RENDER_PAGECONTENT_ALPHARATE_MAX = configo.HV_PERCENT_PLUS(default=50)
 

@@ -10,8 +10,8 @@
 import power
 import rawmaker.reader
 
+import formulero.config
 import formulero.features.text
-import formulero.math
 
 
 def test_master075_no_math():
@@ -20,6 +20,6 @@ def test_master075_no_math():
         extracted = formulero.features.text.extract_content(
             pdf,
             pages=(3,),
-            layout=formulero.math.ONELINE,
+            layout=formulero.config.ONELINE,
         )
     assert not extracted
