@@ -27,29 +27,35 @@ ARCHIVE = os.path.join(formulero.ROOT, 'tests/expected')
     pytest.param(power.HOME050_PDF, '31', id='home50'),
 ])
 def test_validate(source, pages, testdir, monkeypatch):
+    runtimer = Evaluate(
+        source,
+        pages=pages,
+        workdir=testdir.tmpdir,
+        monkeypatch=monkeypatch,
+    )
+    runtimer.evaluate()
 
-    class Evaluate(utilatest.BaseLiner):
 
-        def __init__(self):
-            super().__init__(
-                program=functools.partial(tests.run, monkeypatch=monkeypatch),
-                step='',
-                pages=pages,
-                workdir=testdir.tmpdir,
-                source=source,
-                archive=ARCHIVE,
-                loader=self.load_formulas,
-                convert_source=False,
-            )
+class Evaluate(utilatest.BaseLiner):
 
-        def load_formulas(self, _):  # pylint:disable=W0613,R0201
-            path = testdir.tmpdir.join('rawmaker__formula_formula.yaml')
-            loaded = serializeraw.load_rawformulas(path)
-            flatten = utila.flatten_content(loaded)
-            return flatten
+    def __init__(self, source, pages, workdir, monkeypatch):
+        super().__init__(
+            program=functools.partial(tests.run, monkeypatch=monkeypatch),
+            step='',
+            pages=pages,
+            source=source,
+            workdir=workdir,
+            archive=ARCHIVE,
+            loader=self.load_formulas,
+            convert_source=False,
+        )
 
-        def raw(self, value):
-            result = utila.NEWLINE.join(formula.raw for formula in value)
-            return result
+    def load_formulas(self, _):  # pylint:disable=W0613,R0201
+        path = self.workdir.join('rawmaker__formula_formula.yaml')
+        loaded = serializeraw.load_rawformulas(path)
+        flatten = utila.flatten_content(loaded)
+        return flatten
 
-    Evaluate().evaluate()
+    def raw(self, value):
+        result = utila.NEWLINE.join(formula.raw for formula in value)
+        return result
