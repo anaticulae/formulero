@@ -49,10 +49,7 @@ def test_validate(source, pages, testdir, monkeypatch):
             return flatten
 
         def raw(self, value):
-            collected = []
-            for formula in value:
-                collected.append(formula.raw)
-            result = utila.NEWLINE.join(collected)
+            result = utila.NEWLINE.join(formula.raw for formula in value)
             return result
 
     Evaluate().evaluate()
