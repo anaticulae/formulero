@@ -14,6 +14,7 @@ import utila
 import utilatest
 
 import formulero.features.text
+import tests
 
 
 @pytest.mark.parametrize('page, expected', [
@@ -88,3 +89,10 @@ def test_extract_math_master116_zero_math():
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=pages)
     assert not extracted
+
+
+def test_oneline_split_labels(testdir, monkeypatch):
+    source = power.MASTER116_PDF
+    loaded = tests.oneline(source, 22, monkeypatch)
+    assert len(loaded) == 4
+    assert all(item.label for item in loaded)

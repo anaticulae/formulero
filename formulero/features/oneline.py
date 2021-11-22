@@ -7,11 +7,14 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import re
+
+import iamraw
 import rawmaker.reader
 import serializeraw
 
 import formulero.features.text
-import formulero.math
+import formulero.strategy
 
 
 def work(path: str, pages: tuple = None) -> str:
@@ -21,5 +24,18 @@ def work(path: str, pages: tuple = None) -> str:
             pages=pages,
             layout=formulero.math.ONELINE,
         )
+    formulas = separate_labels(formulas)
     dumped = serializeraw.dump_rawformulas(formulas)
     return dumped
+
+
+def separate_labels(formulas: iamraw.PageContentRawFormulas):
+    for page in formulas:
+        for formula in page.content:
+            if formula.label:
+                continue
+            splitted = re.split(formulero.strategy.LABEL, formula.raw)
+            if len(splitted) >= 2:
+                formula.content = formula.content[0:len(splitted[0])]
+                formula.label = splitted[1]
+    return formulas

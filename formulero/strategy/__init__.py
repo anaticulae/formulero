@@ -54,6 +54,7 @@ LABEL = utila.compiles(r"""
         )
     \)
 """)
+LABEL_ATEND = utila.compiles(f'({LABEL.pattern})' + '$')
 
 LABEL_SIMPLE = utila.compiles(r"""
     \d{1,2}[ ]?\-[ ]?\d{1,3}
