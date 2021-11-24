@@ -12,7 +12,7 @@ import re
 import configo
 import utila
 
-SPECIAL_RATE_LENGTH_MIN = configo.HV_INT_PLUS(default=22)
+SPECIAL_RATE_LENGTH_MIN = configo.HV_INT_PLUS(default=18)
 
 SPECIAL_RATE_ALPHARATE_MIN = configo.HV_PERCENT_PLUS(default=80)
 
@@ -35,6 +35,8 @@ def isformula(text: str) -> bool:
     True
     >>> isformula('+41;1[3;0+1;2][0;3+2;1')
     True
+    >>> isformula('Makulaorgan(Sacculus)')
+    False
     """
     text = text.strip()
     if no_formula(text):
@@ -78,14 +80,19 @@ def islabel(text: str) -> bool:
     return False
 
 
+VALUE_ASSIGNMENT = utila.compiles(r'\b[a-z]\=\d')
+
+
 def special_rate(text: str) -> bool:
     """\
     >>> special_rate('d=1−rmaximalzeDistanz.')
     False
     """
+    if '=' in text and '−' in text and utila.parse_numbers(text):
+        return False
     if len(text) < SPECIAL_RATE_LENGTH_MIN:
         return False
-    if '=' in text and '−' in text and utila.parse_numbers(text):
+    if VALUE_ASSIGNMENT.search(text):
         return False
     alpharate = utila.char_rate(text)
     if alpharate > SPECIAL_RATE_ALPHARATE_MIN:
