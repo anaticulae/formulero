@@ -2,6 +2,22 @@
 
 Every noteable change is logged here.
 
+## v0.4.0
+
+### Feature
+
+* connect vspace to judgement (8084233c0cf2)
+* add vertical layout split formula detector (2b26797f84d5)
+* add option to change layout resolver (62430c1bede5)
+* separate label from formula if possible (130c3fe1fb86)
+* add simple label detector (f5d788c948de)
+* extend label extractor (3792aeb76751)
+
+### Fix
+
+* improve formulero check (f7dcb1f286e0)
+* do not assign label twice (fbc59b50339f)
+
 ## v0.3.0
 
 ### Feature
