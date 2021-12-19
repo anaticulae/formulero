@@ -100,13 +100,15 @@ def special_rate(text: str) -> bool:
     return False
 
 
-def no_formula(text: str) -> bool:
+def no_formula(text: str) -> bool:  # pylint:disable=R0911
     """\
     >>> no_formula('d=1−rmaximalzeDistanz.')
     False
     >>> no_formula('Fesl (1978) festgestellt werden? ...................... 47')
     True
     >>> no_formula('clear(Izard,2010;Russell,2003).')
+    True
+    >>> no_formula('Zajonc, 1965')
     True
     """
     if re.match(NO_FORMULA, text):
@@ -119,7 +121,15 @@ def no_formula(text: str) -> bool:
     years = [year for year in utila.parse_numbers(text) if 1950 < year < 2030]
     if len(years) >= 2:
         return True
+    if AUTHOR_YEAR.search(text):
+        return True
+    if AUTHOR.search(text):
+        return True
     return False
+
+
+AUTHOR_YEAR = utila.compiles(r'[A-Z]{4,12}[ ]{0,2}\,[ ]{0,2}\d{2,4}')
+AUTHOR = utila.compiles(r'et[ ]al\.')
 
 
 def math_character(text: str) -> bool:  # pylint:disable=too-many-return-statements
