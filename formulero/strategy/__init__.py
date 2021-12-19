@@ -106,6 +106,8 @@ def no_formula(text: str) -> bool:
     False
     >>> no_formula('Fesl (1978) festgestellt werden? ...................... 47')
     True
+    >>> no_formula('clear(Izard,2010;Russell,2003).')
+    True
     """
     if re.match(NO_FORMULA, text):
         return True
@@ -113,6 +115,9 @@ def no_formula(text: str) -> bool:
         return True
     if re.match(r'\([A-Z]\)', text, re.IGNORECASE):
         # (a) (b)
+        return True
+    years = [year for year in utila.parse_numbers(text) if 1950 < year < 2030]
+    if len(years) >= 2:
         return True
     return False
 
