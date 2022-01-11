@@ -38,10 +38,12 @@ def isformula(text: str) -> bool:
     >>> isformula('Makulaorgan(Sacculus)')
     False
     """
-    text = text.strip()
+    text = text.strip().lower()
     if no_formula(text):
         return False
     if special_rate(text):
+        return False
+    if special_token(text):
         return False
     if math_character(text):
         return True
@@ -96,6 +98,27 @@ def special_rate(text: str) -> bool:
         return False
     alpharate = utila.char_rate(text)
     if alpharate > SPECIAL_RATE_ALPHARATE_MIN:
+        return True
+    return False
+
+
+def special_token(text: str) -> bool:
+    """\
+    >>> special_token('heute/mitgliederzahlen(abrufdatum29.03.2017)')
+    True
+    >>> special_token('S.21-31')
+    True
+    """
+    if 'abruf' in text:
+        return True
+    if 'www' in text:
+        return True
+    if '.htm' in text:
+        return True
+    if text.count('/') >= 5:
+        return True
+    if re.search(r's\.\d{1,3}', text, re.IGNORECASE):
+        # pagenumber
         return True
     return False
 
