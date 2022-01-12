@@ -19,7 +19,7 @@ SPECIAL_RATE_ALPHARATE_MIN = configo.HV_PERCENT_PLUS(default=80)
 NO_FORMULA = r'\([ ]{0,2}\d{1,2}[ ]{0,2}\.[ ]{0,2}\d{1,2}[ ]{0,2}\)'
 
 
-def isformula(text: str) -> bool:
+def isformula(text: str, length_max: int = 100) -> bool:
     """\
     >>> isformula('Samples sind und ∆t die Samplingperiode')
     False
@@ -39,6 +39,8 @@ def isformula(text: str) -> bool:
     False
     """
     text = text.strip().lower()
+    if len(text) > length_max:
+        return False
     if no_formula(text):
         return False
     if special_rate(text):
