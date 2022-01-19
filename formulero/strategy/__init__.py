@@ -110,7 +110,7 @@ def special_rate(text: str) -> bool:
     return False
 
 
-def special_token(text: str) -> bool:
+def special_token(text: str) -> bool:  # pylint:disable=R0911
     """\
     >>> special_token('heute/mitgliederzahlen(abrufdatum29.03.2017)')
     True
@@ -125,8 +125,11 @@ def special_token(text: str) -> bool:
         return True
     if text.count('/') >= 5:
         return True
-    if re.search(r's\.\d{1,3}', text, re.IGNORECASE):
+    if re.search(r's\.[ ]{0,2}\d{1,3}', text, re.IGNORECASE):
         # pagenumber
+        return True
+    if re.search(r'\d\.\d\.\d', text):
+        # 5.2.5
         return True
     return False
 
