@@ -37,6 +37,8 @@ def isformula(text: str, length_max: int = 100) -> bool:
     True
     >>> isformula('Makulaorgan(Sacculus)')
     False
+    >>> isformula('5.3.1 DerZustandsakkusativ(عﻠمٱلكﻼم):')
+    False
     """
     text = text.strip().lower()
     if len(text) > length_max:
@@ -86,6 +88,10 @@ def islabel(text: str) -> bool:
 
 VALUE_ASSIGNMENT = utila.compiles(r'\b[a-z]\=\d')
 
+# "Unicode set for Arabic Unicode Character Range"
+# _ranges = [(0x0600, 0x061b), (0x061e, 0x06ff), (0x0700, 0x077f),]
+ARABIC = ''.join(chr(item) for item in utila.ranged_list(0x0600, 0x077f))
+
 
 def special_rate(text: str) -> bool:
     """\
@@ -98,7 +104,7 @@ def special_rate(text: str) -> bool:
         return False
     if VALUE_ASSIGNMENT.search(text):
         return False
-    alpharate = utila.char_rate(text)
+    alpharate = utila.char_rate(text, special=ARABIC)
     if alpharate > SPECIAL_RATE_ALPHARATE_MIN:
         return True
     return False
