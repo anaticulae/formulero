@@ -123,6 +123,8 @@ def special_token(text: str) -> bool:  # pylint:disable=R0911
         return True
     if '.htm' in text:
         return True
+    if any(char in text for char in '„“'):
+        return True
     if text.count('/') >= 5:
         return True
     if re.search(r's\.[ ]{0,2}\d{1,3}', text, re.IGNORECASE):
