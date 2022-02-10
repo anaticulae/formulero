@@ -64,5 +64,9 @@ class Evaluate(utilatest.BaseLiner):
         return flatten
 
     def raw(self, value):
-        result = utila.NEWLINE.join(formula.raw for formula in value)
+        result = []
+        for formula in value:
+            pagenr = str(formula.page).zfill(3)
+            result.append(f'{pagenr} {formula.raw}')
+        result: str = utila.NEWLINE.join(result)
         return result
