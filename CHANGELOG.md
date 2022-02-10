@@ -2,6 +2,26 @@
 
 Every noteable change is logged here.
 
+## v0.5.0
+
+### Feature
+
+* add very simple bad formula detector (fbf248358ff3)
+* use holy value (2ede15d74f71)
+* add quality step to avoid bad parsing result (1f7859c70811)
+* skip quotation as possible quote (ad01536cff14)
+* skip chapter number pattern (ff8cc5faf754)
+* do not treat Arabic character as math chars (be57f8e1dd78)
+* do not treat long text as formulas (7a828785bd1c)
+* extend invalid formula detector (2d94238b8d5b)
+* make parser more strict (71815459de28)
+* skip line with too many years (64cc2de4af46)
+
+### Documentation
+
+* adjust modules path (caf0dab72575)
+* Happy New Year! (0235d499ddb9)
+
 ## v0.4.0
 
 ### Feature
