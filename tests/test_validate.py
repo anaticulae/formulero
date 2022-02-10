@@ -32,6 +32,7 @@ ARCHIVE = os.path.join(formulero.ROOT, 'tests/expected')
     pytest.param(power.MASTER116_PDF, ':', id='master116', marks=utilatest.nightly),
 ])
 # yapf:enable
+@utilatest.longrun
 def test_validate(source, pages, testdir, monkeypatch):
     runtimer = Evaluate(
         source,
