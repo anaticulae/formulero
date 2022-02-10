@@ -11,6 +11,8 @@ import iamraw
 import serializeraw
 import utila
 
+import formulero.quality
+
 
 def work(
     oneliner: str,
@@ -23,6 +25,7 @@ def work(
     vspace = serializeraw.load_rawformulas(spacer, pages=pages)
     # decider best
     decided = decide(oneline, text, vspace)
+    decided = formulero.quality.quality(decided)
     # dump best
     dumped = serializeraw.dump_rawformulas(decided)
     return dumped
