@@ -7,6 +7,6 @@
 # be prosecuted under federal law. Its content is company confidential.
 #==============================================================================
 
-utilatest==0.11.0
-power==2.4.0
-genex==0.21.3
+utilatest==0.12.1
+power==2.5.0
+genex==0.21.4
