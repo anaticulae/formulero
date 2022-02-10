@@ -27,6 +27,7 @@ ARCHIVE = os.path.join(formulero.ROOT, 'tests/expected')
     pytest.param(power.DISS143_PDF, '27', id='diss143'),
     pytest.param(power.HOME050_PDF, '31', id='home50'),
     pytest.param(power.MASTER031_PDF, '3:26', id='master031'),
+    pytest.param(power.MASTER072_PDF, ':', id='master072'),
     pytest.param(power.MASTER193_PDF, ':', id='master193', marks=utilatest.nightly),
     pytest.param(power.DISS178_PDF, ':', id='diss178', marks=utilatest.nightly),
     pytest.param(power.MASTER116_PDF, ':', id='master116', marks=utilatest.nightly),
