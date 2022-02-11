@@ -24,6 +24,7 @@ night = utilatest.nightly
 
 
 @pytest.mark.parametrize('source, pages', [
+    pytest.param(power.BACHELOR076_PDF, ':', id='bachelor076', marks=night),
     pytest.param(power.DISS143_PDF, '27', id='diss143'),
     pytest.param(power.DISS178_PDF, ':', id='diss178', marks=night),
     pytest.param(power.HOME050_PDF, '31', id='home50'),
