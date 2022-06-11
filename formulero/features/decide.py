@@ -15,14 +15,14 @@ import formulero.quality
 
 
 def work(
-    oneliner: str,
-    textx: str,
-    spacer: str,
+    xoneline: str,
+    xtext: str,
+    xvspace: str,
     pages: tuple = None,
 ) -> str:
-    oneline = serializeraw.load_rawformulas(oneliner, pages=pages)
-    text = serializeraw.load_rawformulas(textx, pages=pages)
-    vspace = serializeraw.load_rawformulas(spacer, pages=pages)
+    oneline = serializeraw.load_rawformulas(xoneline, pages=pages)
+    text = serializeraw.load_rawformulas(xtext, pages=pages)
+    vspace = serializeraw.load_rawformulas(xvspace, pages=pages)
     # decider best
     decided = decide(oneline, text, vspace)
     decided = formulero.quality.quality(decided)
