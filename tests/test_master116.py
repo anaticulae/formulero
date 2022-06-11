@@ -53,7 +53,7 @@ import tests
         marks=pytest.mark.xfail(reason='changes often'),
     ),
 ])
-def test_extract_math_master116_page_x(page, expected):
+def test_master116_page_x(page, expected):
     source = power.MASTER116_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=page)
@@ -63,7 +63,7 @@ def test_extract_math_master116_page_x(page, expected):
     assert raw == expected
 
 
-def test_extract_math_master116_page23_multiple_lines():
+def test_master116_page23_multiple_lines():
     source = power.MASTER116_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=23)
@@ -84,7 +84,7 @@ def raw_formula(formulas) -> list:
 
 
 @utilatest.longrun
-def test_extract_math_master116_zero_math():
+def test_master116_zero_math():
     source = power.MASTER116_PDF
     pages = utila.ranged_tuple(0, 22)
     with rawmaker.reader.read(source) as pdf:

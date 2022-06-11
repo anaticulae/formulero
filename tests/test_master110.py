@@ -16,7 +16,7 @@ import utila
 import formulero.features.text
 
 
-def test_extract_math_master110_page28_48():
+def test_master110_page28_48():
     source = power.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=(28, 48))
@@ -26,7 +26,7 @@ def test_extract_math_master110_page28_48():
     assert len(page48) == 4  # NOT VALIDATED
 
 
-def test_extract_math_master110_page29():
+def test_master110_page29():
     source = power.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=29)
@@ -36,9 +36,11 @@ def test_extract_math_master110_page29():
     assert page29[1].page == 29
 
 
-def test_extract_math_master110_page62_83():
-    """Ensure to handle empty characters correctly. HINT: Don't know why
-    empty characters are generated."""
+def test_master110_page62_83():
+    """Ensure to handle empty characters correctly.
+
+    HINT: Don't know why empty characters are generated.
+    """
     source = power.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=(62, 83))
@@ -48,7 +50,7 @@ def test_extract_math_master110_page62_83():
     assert loaded == extracted, 'investigate iamraw/serializeraw converter'
 
 
-def test_extract_math_master110_page67():
+def test_master110_page67():
     source = power.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=67)
@@ -58,7 +60,7 @@ def test_extract_math_master110_page67():
 
 
 @pytest.mark.xfail(reason='improve math parser')
-def test_extract_math_master110_page59():
+def test_master110_page59():
     source = power.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=59)
