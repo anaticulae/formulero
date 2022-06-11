@@ -2,6 +2,12 @@
 
 Every noteable change is logged here.
 
+## v0.6.0
+
+### Feature
+
+* skip too few formulas (547d7c3d99f0)
+
 ## v0.5.0
 
 ### Feature
