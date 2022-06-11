@@ -17,10 +17,24 @@ FORMULA_PERPAGE_MAX = configo.HV_INT_PLUS(default=18)
 
 FORMULA_PERPAGE_MEAN = configo.HV_FLOAT_PLUS(default=5.0)
 
+FORMULA_COUNT_MIN = configo.HolyTable(items=(
+    (0, 1),
+    (5, 5),
+    (10, 10),
+    (30, 12),
+    (100, 15),
+    (150, 18),
+    (200, 20),
+))
 
-def quality(items: list) -> list:
+
+def quality(items: list, pagecount: int) -> list:
     counted = count(items)
     if not counted:
+        return []
+    formula_count_min = FORMULA_COUNT_MIN(pagecount)
+    if sum(counted) < formula_count_min:
+        utila.debug(f'too few formulas: {sum(counted)}, skip result')
         return []
     maxed = max(counted)
     if maxed > FORMULA_PERPAGE_MAX:

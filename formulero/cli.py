@@ -36,6 +36,7 @@ WORKPLAN = [
     utila.create_step(
         'decide',
         [
+            utila.Pattern('*', 'pdf'),
             utila.ResultFile(producer='formulero', name='oneline_oneline'),
             utila.ResultFile(producer='formulero', name='text_text'),
             utila.ResultFile(producer='formulero', name='vspace_vspace'),

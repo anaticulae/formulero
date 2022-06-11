@@ -8,6 +8,7 @@
 # =============================================================================
 
 import iamraw
+import pdfinfo.pages
 import serializeraw
 import utila
 
@@ -15,17 +16,26 @@ import formulero.quality
 
 
 def work(
+    pdf: str,
     xoneline: str,
     xtext: str,
     xvspace: str,
     pages: tuple = None,
 ) -> str:
+    pcount = pagecount(pdf, pages=pages)
     oneline = serializeraw.load_rawformulas(xoneline, pages=pages)
     text = serializeraw.load_rawformulas(xtext, pages=pages)
     vspace = serializeraw.load_rawformulas(xvspace, pages=pages)
     # decider best
-    decided = decide(oneline, text, vspace)
-    decided = formulero.quality.quality(decided)
+    decided = decide(
+        oneline,
+        text,
+        vspace,
+    )
+    decided = formulero.quality.quality(
+        decided,
+        pagecount=pcount,
+    )
     # dump best
     dumped = serializeraw.dump_rawformulas(decided)
     return dumped
@@ -56,3 +66,12 @@ def bestone(items):
             best = count
             value = item.content
     return value
+
+
+def pagecount(pdf: str, pages: tuple) -> int:
+    counted = pdfinfo.pages.determine(pdf)
+    result = len([
+        page for page in utila.rlist(counted)
+        if not utila.should_skip(page, pages=pages)
+    ])
+    return result
