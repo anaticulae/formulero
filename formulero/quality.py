@@ -76,4 +76,9 @@ def bad(text: str) -> bool:
     """
     if YEAR.search(text):
         return True
+    text = text.lower()
+    if 'vgl.' in text:
+        return True
+    if 'ebd.' in text:
+        return True
     return False
