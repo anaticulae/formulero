@@ -2,6 +2,12 @@
 
 Every noteable change is logged here.
 
+## v0.6.1
+
+### Fix
+
+* disable more formulas (a832bdcc00b7)
+
 ## v0.6.0
 
 ### Feature
