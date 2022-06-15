@@ -32,6 +32,7 @@ night = utilatest.nightly
     pytest.param(power.MASTER072_PDF, ':', id='master072'),
     pytest.param(power.MASTER116_PDF, ':', id='master116', marks=night),
     pytest.param(power.MASTER193_PDF, ':', id='master193', marks=night),
+    pytest.param(power.MASTER089_PDF, ':', id='master089', marks=night),
 ])
 @utilatest.longrun
 def test_validate(source, pages, testdir, monkeypatch):
