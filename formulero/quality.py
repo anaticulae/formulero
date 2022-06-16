@@ -81,4 +81,6 @@ def bad(text: str) -> bool:
         return True
     if 'ebd.' in text:
         return True
+    if 'z.B.' in text:
+        return True
     return False
