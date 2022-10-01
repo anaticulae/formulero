@@ -2,6 +2,21 @@
 
 Every noteable change is logged here.
 
+## v0.7.0 (2022-10-01)
+
+### Feature
+
+* extend bad formula detector (037cedbc7eed)
+
+### Fix
+
+* do not fail on empty page with white space only (bceaf37b09fe)
+
+### Chore
+
+* add Jenkinsfile (bb7c7e5a636d)
+* upgrade requirements.txt (1c0fcffc8c54)
+
 ## v0.6.1
 
 ### Fix
