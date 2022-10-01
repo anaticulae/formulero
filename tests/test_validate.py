@@ -23,6 +23,7 @@ ARCHIVE = os.path.join(formulero.ROOT, 'tests/expected')
 night = utilatest.nightly
 
 
+# yapf:disable
 @pytest.mark.parametrize('source, pages', [
     pytest.param(power.BACHELOR076_PDF, ':', id='bachelor076', marks=night),
     pytest.param(power.DISS143_PDF, '27', id='diss143'),
@@ -30,10 +31,12 @@ night = utilatest.nightly
     pytest.param(power.HOME050_PDF, '31', id='home50'),
     pytest.param(power.MASTER031_PDF, '3:26', id='master031'),
     pytest.param(power.MASTER072_PDF, ':', id='master072'),
+    pytest.param(power.MASTER075_PDF, ':', id='master075', marks=night),
     pytest.param(power.MASTER116_PDF, ':', id='master116', marks=night),
     pytest.param(power.MASTER193_PDF, ':', id='master193', marks=night),
     pytest.param(power.MASTER089_PDF, ':', id='master089', marks=night),
 ])
+# yapf:enable
 @utilatest.longrun
 def test_validate(source, pages, td, mp):
     runtimer = Evaluate(
