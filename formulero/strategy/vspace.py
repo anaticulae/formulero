@@ -54,12 +54,16 @@ def groupby_vspace(items, vspace_max: float = 5.0):
     if not items:
         return []
     # TODO: VERIFY LTCHAR?
+    before = items
     items = [
         item for item in items if not isinstance(item, (
             pdfminer.layout.LTAnno,
             pdfminer.layout.LTChar,
         ))
     ]
+    if not items:
+        utila.debug(f'only whitespaces: {before}')
+        return []
     # TODO: REPLACE WITH UTILA CODE
     result = [[items[0]]]
     for current in items[1:]:
