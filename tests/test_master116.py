@@ -92,8 +92,8 @@ def test_master116_zero_math():
     assert not extracted
 
 
-def test_oneline_split_labels(testdir, monkeypatch):
+def test_oneline_split_labels(td, mp):  # pylint:disable=W0613
     source = power.MASTER116_PDF
-    loaded = tests.oneline(source, 22, monkeypatch)
+    loaded = tests.oneline(source, 22, mp)
     assert len(loaded) == 4
     assert all(item.label for item in loaded)

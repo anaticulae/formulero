@@ -24,18 +24,18 @@ def test_homework50_page8():
     assert len(formula) == 3  # VALIDATED
 
 
-def test_dump_and_load_formula(testdir, monkeypatch):
+def test_dump_and_load_formula(td, mp):  # pylint:disable=W0613
     source = power.BACHELOR090_PDF
-    loaded = tests.text(source, 51, monkeypatch=monkeypatch, flat=False)
+    loaded = tests.text(source, 51, mp=mp, flat=False)
     assert len(loaded) == 1
     dumped = serializeraw.dump_rawformulas(loaded)
     loadafter = serializeraw.load_rawformulas(dumped)
     assert loadafter == loaded
 
 
-def test_label_diss143page27(testdir, monkeypatch):
+def test_label_diss143page27(td, mp):  # pylint:disable=W0613
     source = power.DISS143_PDF
-    loaded = tests.text(source, 27, monkeypatch=monkeypatch)
+    loaded = tests.text(source, 27, mp=mp)
     formulas = [formula.raw for formula in loaded]
     assert len(formulas) == 2
     assert '(1.1)' in str(formulas)

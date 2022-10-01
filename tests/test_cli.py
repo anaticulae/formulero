@@ -14,13 +14,13 @@ import tests
 
 
 @utilatest.longrun
-def test_cli_run(testdir, monkeypatch):
+def test_cli_run(td, mp):  # pylint:disable=W0613
     source = power.HOME050_PDF
-    tests.run(f'-i {source}', monkeypatch=monkeypatch)
+    tests.run(f'-i {source}', mp=mp)
 
 
-def test_master116page23(testdir, monkeypatch):
+def test_master116page23(td, mp):  # pylint:disable=W0613
     """Detect four formula groups."""
     source = power.MASTER116_PDF
-    formulas = tests.oneline(source, pages=23, monkeypatch=monkeypatch)
+    formulas = tests.oneline(source, pages=23, mp=mp)
     assert len(formulas) == 4

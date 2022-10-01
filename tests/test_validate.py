@@ -35,21 +35,21 @@ night = utilatest.nightly
     pytest.param(power.MASTER089_PDF, ':', id='master089', marks=night),
 ])
 @utilatest.longrun
-def test_validate(source, pages, testdir, monkeypatch):
+def test_validate(source, pages, td, mp):
     runtimer = Evaluate(
         source,
         pages=pages,
-        workdir=testdir.tmpdir,
-        monkeypatch=monkeypatch,
+        workdir=td.tmpdir,
+        mp=mp,
     )
     runtimer.evaluate()
 
 
 class Evaluate(utilatest.BaseLiner):
 
-    def __init__(self, source, pages, workdir, monkeypatch):
+    def __init__(self, source, pages, workdir, mp):
         super().__init__(
-            program=functools.partial(tests.run, monkeypatch=monkeypatch),
+            program=functools.partial(tests.run, mp=mp),
             step='',
             pages=pages,
             source=source,

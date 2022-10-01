@@ -32,16 +32,16 @@ failure = functools.partial(
 )
 
 
-def oneline(source: str, pages: str, monkeypatch, flat: bool = True):
-    run(f'-i {source} --pages={pages} --oneline', monkeypatch=monkeypatch)
+def oneline(source: str, pages: str, mp, flat: bool = True):
+    run(f'-i {source} --pages={pages} --oneline', mp=mp)
     result = serializeraw.load_rawformulas('formulero__oneline_oneline.yaml')
     if flat:
         result = utila.flatten_content(result)
     return result
 
 
-def text(source: str, pages: str, monkeypatch, flat: bool = True):
-    run(f'-i {source} --pages={pages} --text', monkeypatch=monkeypatch)
+def text(source: str, pages: str, mp, flat: bool = True):
+    run(f'-i {source} --pages={pages} --text', mp=mp)
     result = serializeraw.load_rawformulas('formulero__text_text.yaml')
     if flat:
         result = utila.flatten_content(result)
