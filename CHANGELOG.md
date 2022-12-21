@@ -2,6 +2,14 @@
 
 Every noteable change is logged here.
 
+## v0.7.1 (2022-12-21)
+
+### Chore
+
+* use quick install (1cce30faa446)
+* upgrade requirements.txt (7811f74b4e3c)
+* upgrade pipeline (40ac727abdb6)
+
 ## v0.7.0 (2022-10-01)
 
 ### Feature
