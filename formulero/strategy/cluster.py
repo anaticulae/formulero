@@ -29,16 +29,16 @@ def select_formulas(items, pagenumber: int, xdiff_max: float = 35.0):
     )
 
     def bounding(cluster):
-        bounds = utila.rectangle_max([item[0] for item in cluster])
+        bounds = utila.rect_max([item[0] for item in cluster])
         return bounds
 
     # merge single cluster to group them to bigger formula
-    merged = utila.intersecting_rectangle_cluster(  # pylint:disable=E1101
+    merged = utila.rect_intersecting_cluster(  # pylint:disable=E1101
         clustered,
         bounding=bounding,
     )
     clustered = [
-        item[0] if len(item) == 1 else utila.flatten(item) for item in merged
+        item[0] if len(item) == 1 else utila.flat(item) for item in merged
     ]
     labels = []
     formulas = []

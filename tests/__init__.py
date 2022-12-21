@@ -21,14 +21,14 @@ run = functools.partial(
     utilatest.run_command,
     main=formulero.cli.main,
     process=formulero.PROCESS,
-    success=True,
+    expect=True,
 )
 
 failure = functools.partial(
     utilatest.run_command,
     main=formulero.cli.main,
     process=formulero.PROCESS,
-    success=False,
+    expect=False,
 )
 
 

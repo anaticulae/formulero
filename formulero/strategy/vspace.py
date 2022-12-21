@@ -46,7 +46,7 @@ def detect_group(lines: list, pagenumber: int) -> list:
         # skip group if some line contains no formula, decrease false
         # positive detection
         return None
-    result = utila.flatten(result)
+    result = utila.flat(result)
     return result
 
 

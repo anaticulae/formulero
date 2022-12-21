@@ -86,7 +86,7 @@ def raw_formula(formulas) -> list:
 @utilatest.longrun
 def test_master116_zero_math():
     source = power.MASTER116_PDF
-    pages = utila.ranged_tuple(0, 22)
+    pages = utila.rtuple(0, 22)
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=pages)
     assert not extracted

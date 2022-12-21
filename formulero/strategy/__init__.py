@@ -90,7 +90,7 @@ VALUE_ASSIGNMENT = utila.compiles(r'\b[a-z]\=\d')
 
 # "Unicode set for Arabic Unicode Character Range"
 # _ranges = [(0x0600, 0x061b), (0x061e, 0x06ff), (0x0700, 0x077f),]
-ARABIC = ''.join(chr(item) for item in utila.ranged_list(0x0600, 0x077f))
+ARABIC = ''.join(chr(item) for item in utila.rlist(0x0600, 0x077f))
 
 
 def special_rate(text: str) -> bool:
@@ -98,7 +98,7 @@ def special_rate(text: str) -> bool:
     >>> special_rate('d=1−rmaximalzeDistanz.')
     False
     """
-    if '=' in text and '−' in text and utila.parse_numbers(text):
+    if '=' in text and '−' in text and utila.parse_ints(text):
         return False
     if len(text) < SPECIAL_RATE_LENGTH_MIN:
         return False
@@ -154,7 +154,7 @@ def no_formula(text: str) -> bool:  # pylint:disable=R0911
     if re.match(r'\([A-Z]\)', text, re.IGNORECASE):
         # (a) (b)
         return True
-    years = [year for year in utila.parse_numbers(text) if 1950 < year < 2030]
+    years = [year for year in utila.parse_ints(text) if 1950 < year < 2030]
     if len(years) >= 2:
         return True
     if AUTHOR_YEAR.search(text):
