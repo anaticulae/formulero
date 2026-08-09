@@ -8,7 +8,7 @@
 # =============================================================================
 
 import iamraw
-import pdfinfo.pages
+import pdflog.pages
 import serializeraw
 import utilo
 
@@ -69,7 +69,7 @@ def bestone(items):
 
 
 def pagecount(pdf: str, pages: tuple) -> int:
-    counted = pdfinfo.pages.determine(pdf)
+    counted = pdflog.pages.determine(pdf)
     result = len([
         page for page in utilo.rlist(counted)
         if not utilo.should_skip(page, pages=pages)
