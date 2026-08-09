@@ -39,6 +39,7 @@ night = utilotest.nightly
 # yapf:enable
 @utilotest.longrun
 def test_validate(source, pages, td, mp):
+    tests.requires(source)
     runtimer = Evaluate(
         source,
         pages=pages,

@@ -16,6 +16,7 @@ import formulero.features.text
 import tests
 
 
+@tests.requires(hoverpower.HOME050_PDF)
 def test_homework50_page8():
     source = hoverpower.HOME050_PDF
     with rawmaker.reader.read(source) as pdf:
@@ -24,6 +25,7 @@ def test_homework50_page8():
     assert len(formula) == 3  # VALIDATED
 
 
+@tests.requires(hoverpower.BACHELOR090_PDF)
 def test_dump_and_load_formula(td, mp):  # pylint:disable=W0613
     source = hoverpower.BACHELOR090_PDF
     loaded = tests.text(source, 51, mp=mp, flat=False)
@@ -33,6 +35,7 @@ def test_dump_and_load_formula(td, mp):  # pylint:disable=W0613
     assert loadafter == loaded
 
 
+@tests.requires(hoverpower.DISS143_PDF)
 def test_label_diss143page27(td, mp):  # pylint:disable=W0613
     source = hoverpower.DISS143_PDF
     loaded = tests.text(source, 27, mp=mp)

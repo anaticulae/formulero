@@ -15,8 +15,10 @@ import formulero.config
 import formulero.features.text
 import formulero.math
 import formulero.strategy.vspace
+import tests
 
 
+@tests.requires(hoverpower.MASTER116_PDF)
 def test_master116page22():
     with rawmaker.reader.read(hoverpower.MASTER116_PDF) as pdf:
         formulas = formulero.features.text.extract_content(

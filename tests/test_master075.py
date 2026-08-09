@@ -12,8 +12,10 @@ import rawmaker.reader
 
 import formulero.config
 import formulero.features.text
+import tests
 
 
+@tests.requires(hoverpower.MASTER075_PDF)
 def test_master075_no_math():
     source = hoverpower.MASTER075_PDF
     with rawmaker.reader.read(source) as pdf:

@@ -9,6 +9,7 @@
 
 import functools
 
+import pytest
 import serializeraw
 import utilo
 import utilotest
@@ -29,6 +30,11 @@ failure = functools.partial(
     main=formulero.cli.main,
     process=formulero.PROCESS,
     expect=False,
+)
+
+requires = lambda x: pytest.mark.skipif(
+    not utilo.exists(x),
+    reason='download: {x}',
 )
 
 

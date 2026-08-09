@@ -12,6 +12,7 @@ import hoverpower
 import tests
 
 
+@tests.requires(hoverpower.DISS272_PDF)
 def test_diss272_formula_load(td, mp):  # pylint:disable=W0613
     """There was a problem in formula raw loader when formula is only
     one char long."""

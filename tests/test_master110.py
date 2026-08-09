@@ -14,8 +14,10 @@ import serializeraw
 import utilo
 
 import formulero.features.text
+import tests
 
 
+@tests.requires(hoverpower.MASTER110_PDF)
 def test_master110_page28_48():
     source = hoverpower.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
@@ -26,6 +28,7 @@ def test_master110_page28_48():
     assert len(page48) == 4  # NOT VALIDATED
 
 
+@tests.requires(hoverpower.MASTER110_PDF)
 def test_master110_page29():
     source = hoverpower.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
@@ -36,6 +39,7 @@ def test_master110_page29():
     assert page29[1].page == 29
 
 
+@tests.requires(hoverpower.MASTER110_PDF)
 def test_master110_page62_83():
     """Ensure to handle empty characters correctly.
 
@@ -50,6 +54,7 @@ def test_master110_page62_83():
     assert loaded == extracted, 'investigate iamraw/serializeraw converter'
 
 
+@tests.requires(hoverpower.MASTER110_PDF)
 def test_master110_page67():
     source = hoverpower.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
@@ -60,6 +65,7 @@ def test_master110_page67():
 
 
 @pytest.mark.xfail(reason='improve math parser')
+@tests.requires(hoverpower.MASTER110_PDF)
 def test_master110_page59():
     source = hoverpower.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:

@@ -13,7 +13,6 @@ import rawmaker.reader
 import utilo
 import utilotest
 
-import formulero.config
 import formulero.features.text
 import tests
 
@@ -53,6 +52,7 @@ import tests
         marks=pytest.mark.xfail(reason='changes often'),
     ),
 ])
+@tests.requires(hoverpower.MASTER116_PDF)
 def test_master116_page_x(page, expected):
     source = hoverpower.MASTER116_PDF
     with rawmaker.reader.read(source) as pdf:
@@ -63,6 +63,7 @@ def test_master116_page_x(page, expected):
     assert raw == expected
 
 
+@tests.requires(hoverpower.MASTER116_PDF)
 def test_master116_page23_multiple_lines():
     source = hoverpower.MASTER116_PDF
     with rawmaker.reader.read(source) as pdf:
@@ -84,6 +85,7 @@ def raw_formula(formulas) -> list:
 
 
 @utilotest.longrun
+@tests.requires(hoverpower.MASTER116_PDF)
 def test_master116_zero_math():
     source = hoverpower.MASTER116_PDF
     pages = utilo.rtuple(0, 22)
@@ -92,6 +94,7 @@ def test_master116_zero_math():
     assert not extracted
 
 
+@tests.requires(hoverpower.MASTER116_PDF)
 def test_oneline_split_labels(td, mp):  # pylint:disable=W0613
     source = hoverpower.MASTER116_PDF
     loaded = tests.oneline(source, 22, mp)

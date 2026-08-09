@@ -13,12 +13,14 @@ import utilotest
 import tests
 
 
+@tests.requires(hoverpower.HOME050_PDF)
 @utilotest.longrun
 def test_cli_run(td, mp):  # pylint:disable=W0613
     source = hoverpower.HOME050_PDF
     tests.run(f'-i {source}', mp=mp)
 
 
+@tests.requires(hoverpower.MASTER116_PDF)
 def test_master116page23(td, mp):  # pylint:disable=W0613
     """Detect four formula groups."""
     source = hoverpower.MASTER116_PDF
