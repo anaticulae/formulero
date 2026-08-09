@@ -1,117 +1,430 @@
-# Changelog
+# CHANGELOG
 
-Every noteable change is logged here.
 
-## v0.7.1 (2022-12-21)
+## v1.0.0 (2026-08-09)
 
-### Chore
+### Chores
 
-* use quick install (1cce30faa446)
-* upgrade requirements.txt (7811f74b4e3c)
-* upgrade pipeline (40ac727abdb6)
+- **github**: Add .github
+  ([`3ea430f`](https://github.com/anaticulae/formulero/commit/3ea430f62a5b40cfe9f264b104dcb84318832edb))
 
-## v0.7.0 (2022-10-01)
+- **pyproject**: Add modern layout
+  ([`880fad2`](https://github.com/anaticulae/formulero/commit/880fad2d01b840949082916cebe8a0baf47d26e5))
 
-### Feature
+- **pyproject**: Remove outdated files
+  ([`5fa62bf`](https://github.com/anaticulae/formulero/commit/5fa62bfc6d21b89d88578abba313b6836f038d6b))
 
-* extend bad formula detector (037cedbc7eed)
-
-### Fix
-
-* do not fail on empty page with white space only (bceaf37b09fe)
-
-### Chore
-
-* add Jenkinsfile (bb7c7e5a636d)
-* upgrade requirements.txt (1c0fcffc8c54)
-
-## v0.6.1
-
-### Fix
-
-* disable more formulas (a832bdcc00b7)
-
-## v0.6.0
-
-### Feature
-
-* skip too few formulas (547d7c3d99f0)
-
-## v0.5.0
-
-### Feature
-
-* add very simple bad formula detector (fbf248358ff3)
-* use holy value (2ede15d74f71)
-* add quality step to avoid bad parsing result (1f7859c70811)
-* skip quotation as possible quote (ad01536cff14)
-* skip chapter number pattern (ff8cc5faf754)
-* do not treat Arabic character as math chars (be57f8e1dd78)
-* do not treat long text as formulas (7a828785bd1c)
-* extend invalid formula detector (2d94238b8d5b)
-* make parser more strict (71815459de28)
-* skip line with too many years (64cc2de4af46)
+- **test**: Skip tests if resource is not available
+  ([`0da7d86`](https://github.com/anaticulae/formulero/commit/0da7d864b82fc5502011819405e7f11b7bec67d4))
 
 ### Documentation
 
-* adjust modules path (caf0dab72575)
-* Happy New Year! (0235d499ddb9)
+- **readme**: Adjust file names
+  ([`bb08cc8`](https://github.com/anaticulae/formulero/commit/bb08cc84299c87a3e480ed9693fcc3b6a0999e60))
 
-## v0.4.0
+### Refactoring
 
-### Feature
+- **rename**: Adjust project name
+  ([`117dc44`](https://github.com/anaticulae/formulero/commit/117dc445fae36862339f9b33b4f7a519123a30bf))
 
-* connect vspace to judgement (8084233c0cf2)
-* add vertical layout split formula detector (2b26797f84d5)
-* add option to change layout resolver (62430c1bede5)
-* separate label from formula if possible (130c3fe1fb86)
-* add simple label detector (f5d788c948de)
-* extend label extractor (3792aeb76751)
 
-### Fix
+## v0.7.1 (2022-12-21)
 
-* improve formulero check (f7dcb1f286e0)
-* do not assign label twice (fbc59b50339f)
+### Chores
 
-## v0.3.0
+- **Jenkins**: Upgrade pipeline
+  ([`40ac727`](https://github.com/anaticulae/formulero/commit/40ac727abdb67c3536547ab6eb6c3308930f170d))
 
-### Feature
+- **requirements**: Upgrade requirements.txt
+  ([`7811f74`](https://github.com/anaticulae/formulero/commit/7811f74b4e3c243deeba61afb1a59cf819dae122))
 
-* assign labels to math formula (cfd4049beed0)
-* collect labels and add formula/label merge structure (e9a803897833)
+- **setup**: Use quick install
+  ([`1cce30f`](https://github.com/anaticulae/formulero/commit/1cce30faa4461cea874a9452c9325b66112e89dd))
 
-## v0.2.2
+### Refactoring
 
-### Feature
+- **replace**: Automated replacement
+  ([`c081640`](https://github.com/anaticulae/formulero/commit/c081640c28c7e8da8a6bbd1901f5a63cfc110009))
 
-* introduce real holy values (3601c7ecf0e2)
 
-### Fix
+## v0.7.0 (2022-10-01)
 
-* remove magic parameter (77221336bc62)
+### Bug Fixes
 
-## v0.2.1
+- **vspace**: Do not fail on empty page with white space only
+  ([`bceaf37`](https://github.com/anaticulae/formulero/commit/bceaf37b09fe09c011feb6faac0e6a9596a21ca7))
 
-### Feature
+### Chores
 
-* skip table line as valid formula (bc6cb6cc445c)
+- **ci**: Add Jenkinsfile
+  ([`bb7c7e5`](https://github.com/anaticulae/formulero/commit/bb7c7e5a636daa9cef3efb77f0aa79bac9ec523d))
 
-## v0.2.0
+- **requirements**: Upgrade requirements.txt
+  ([`1c0fcff`](https://github.com/anaticulae/formulero/commit/1c0fcffc8c54dcfc454c77b2054e3fb5f649918c))
 
-### Feature
+### Code Style
 
-* add renaming to avoid breaking rawmaker interface (6c8fd2c788d1)
-* add oneline to decider step (c883e3d40075)
-* add oneline formula step (2ca4814495ff)
-* add oneline config (fbc12e033092)
-* add option to change layout config (b81b02a39348)
-* add decide step to select best formulas (79b256b37c0a)
+- **changelog**: Adjust to automation tool
+  ([`353a038`](https://github.com/anaticulae/formulero/commit/353a038b602cba2cd2873949f1c140481a4c2207))
 
-## v0.1.0
+### Features
 
-### Feature
+- **quality**: Extend bad formula detector
+  ([`037cedb`](https://github.com/anaticulae/formulero/commit/037cedbc7eed652f0335f172b31361e96a1db959))
 
-* move code from rawmaker (283539331e81)
-* add basic cli infrastructure (eccc8a30b4fe)
+### Testing
 
-## v0.0.0 Initial release
+- **formulero**: Adjust expected data
+  ([`5ef526f`](https://github.com/anaticulae/formulero/commit/5ef526f3bf23355997db08eed7f683419ffd6925))
+
+- **refactor**: Use fixture shortcuts
+  ([`97e2975`](https://github.com/anaticulae/formulero/commit/97e2975b10d8881993ff80a67ede06e721840758))
+
+- **validate**: Add master075 regression test
+  ([`7ce0c01`](https://github.com/anaticulae/formulero/commit/7ce0c01a7ead79f738022624a0e6a206fa05f991))
+
+
+## v0.6.1 (2022-06-15)
+
+### Bug Fixes
+
+- **math**: Disable more formulas
+  ([`a832bdc`](https://github.com/anaticulae/formulero/commit/a832bdcc00b7b245797928f363a807024e09f284))
+
+### Chores
+
+- **requirements**: Upgrade requirements.txt
+  ([`788cba0`](https://github.com/anaticulae/formulero/commit/788cba06f21f25e71c6bf6ab1e6ac46eb1a48590))
+
+### Testing
+
+- **formula**: Ensure that no formula are parsed on master089
+  ([`65bf95e`](https://github.com/anaticulae/formulero/commit/65bf95e0179ee1f91fb481035b0b9023d837dfbf))
+
+
+## v0.6.0 (2022-06-11)
+
+### Features
+
+- **formula**: Skip too few formulas
+  ([`547d7c3`](https://github.com/anaticulae/formulero/commit/547d7c3d99f0d09573c13b91f10c5e9c97a805dd))
+
+### Refactoring
+
+- **style**: Improve naming
+  ([`9b1a469`](https://github.com/anaticulae/formulero/commit/9b1a4690ec096dbcb5f0f93410a4eb8c0c899e0a))
+
+### Testing
+
+- **refactor**: Shorten code
+  ([`650d3cf`](https://github.com/anaticulae/formulero/commit/650d3cffaabc7d7939ae6cf00e20f45c1b7ab267))
+
+- **rename**: Shorten test names
+  ([`89aa012`](https://github.com/anaticulae/formulero/commit/89aa0126b5b78abd49da5f82c622f611566a7016))
+
+- **style**: Sort tests alphabetically
+  ([`c3618aa`](https://github.com/anaticulae/formulero/commit/c3618aa9bcc06ae5282574e0da279a3e6465688a))
+
+- **validate**: Validate bachelor076
+  ([`0ae8976`](https://github.com/anaticulae/formulero/commit/0ae89760011b5be4ac4a5bb7d84d0bba16a44f2a))
+
+
+## v0.5.0 (2022-02-11)
+
+### Chores
+
+- **requirements**: Upgrade requirements.txt
+  ([`46ffa15`](https://github.com/anaticulae/formulero/commit/46ffa157acddf39afe7228a920d324aa2251a84b))
+
+- **requirements**: Upgrade requirements.txt
+  ([`cc2b46c`](https://github.com/anaticulae/formulero/commit/cc2b46c3990ac1e797c802b35c41d3a8d1e5e206))
+
+- **requirements**: Upgrade requirements.txt
+  ([`ae23835`](https://github.com/anaticulae/formulero/commit/ae2383544cdae94b940574a345277972ae090b47))
+
+- **test**: Keep dev build fast
+  ([`ccead41`](https://github.com/anaticulae/formulero/commit/ccead41f024a0ac37d20f3e53e8993ee452a3778))
+
+### Documentation
+
+- **copyright**: Happy New Year!
+  ([`0235d49`](https://github.com/anaticulae/formulero/commit/0235d499ddb99fc80f04613b2f933872d66dd34b))
+
+- **fix**: Adjust modules path
+  ([`caf0dab`](https://github.com/anaticulae/formulero/commit/caf0dab72575638afac7940627eae6e49749f44e))
+
+### Features
+
+- **decide**: Add quality step to avoid bad parsing result
+  ([`1f7859c`](https://github.com/anaticulae/formulero/commit/1f7859c70811e2edc2f76a35ad234e211a3c5a1d))
+
+- **formula**: Do not treat long text as formulas
+  ([`7a82878`](https://github.com/anaticulae/formulero/commit/7a828785bd1c179ebb6ec17fc43e4f33cddcfcc5))
+
+- **formula**: Make parser more strict
+  ([`7181545`](https://github.com/anaticulae/formulero/commit/71815459de28368dd95fcd76038030382bfa8bfd))
+
+- **math**: Do not treat Arabic character as math chars
+  ([`be57f8e`](https://github.com/anaticulae/formulero/commit/be57f8e1dd7863c2836e2f88d41a5b74b2a4d261))
+
+- **math**: Extend invalid formula detector
+  ([`2d94238`](https://github.com/anaticulae/formulero/commit/2d94238b8d5b581a23cab301152d24c29ecc4fdf))
+
+- **math**: Skip chapter number pattern
+  ([`ff8cc5f`](https://github.com/anaticulae/formulero/commit/ff8cc5faf7542c471b9bf056b3c0031514d14a30))
+
+- **math**: Skip quotation as possible quote
+  ([`ad01536`](https://github.com/anaticulae/formulero/commit/ad01536cff14310e49e36f4658f37b2ef6cc19f1))
+
+- **noformula**: Skip line with too many years
+  ([`64cc2de`](https://github.com/anaticulae/formulero/commit/64cc2de4af4624bfdd8637d2a79372f9cf6a2ae3))
+
+- **quality**: Add very simple bad formula detector
+  ([`fbf2483`](https://github.com/anaticulae/formulero/commit/fbf248358ff3d056d65a0af1564baa05ac3a2a69))
+
+- **quality**: Use holy value
+  ([`2ede15d`](https://github.com/anaticulae/formulero/commit/2ede15d74f71e153752fd429f504afa950520f1d))
+
+### Testing
+
+- **adjust**: Add new baseline
+  ([`d4217f5`](https://github.com/anaticulae/formulero/commit/d4217f5b330f760ee7d896b996573c6fc0db60b9))
+
+- **formula**: Validate diss178
+  ([`ded3ad9`](https://github.com/anaticulae/formulero/commit/ded3ad997dcf10e4926cdee95a61201e1a798682))
+
+- **formula**: Validate master072
+  ([`2e6e79b`](https://github.com/anaticulae/formulero/commit/2e6e79b9cd318e3f2904ac19a9e298209cb41159))
+
+- **validate**: Add page number
+  ([`750ba8d`](https://github.com/anaticulae/formulero/commit/750ba8dc5efa9e476a09e9f93a0955c0229dd8a0))
+
+- **validate**: Adjust tests
+  ([`902a665`](https://github.com/anaticulae/formulero/commit/902a665406f4e29301f0eeb50412cbc00ca8e96c))
+
+- **validate**: Validate master031
+  ([`aad2bfa`](https://github.com/anaticulae/formulero/commit/aad2bfa8f454be3bb2f0a6d0d9a5c14519035dd0))
+
+- **validate**: Validate master193
+  ([`d22ec45`](https://github.com/anaticulae/formulero/commit/d22ec4517c24a3dea50a1a9b2ded72a2332833b5))
+
+
+## v0.4.0 (2021-12-07)
+
+### Bug Fixes
+
+- **math**: Do not assign label twice
+  ([`fbc59b5`](https://github.com/anaticulae/formulero/commit/fbc59b50339fd5c1f856fbd850eb24332be5d359))
+
+- **math**: Improve formulero check
+  ([`f7dcb1f`](https://github.com/anaticulae/formulero/commit/f7dcb1f286e0f8f5b4b6954325f730b9e6108c62))
+
+### Chores
+
+- **requirements**: Upgrade requirements.txt
+  ([`171fead`](https://github.com/anaticulae/formulero/commit/171feadbd90b25a45f035042b4624d21aebc1651))
+
+### Features
+
+- **cli**: Connect vspace to judgement
+  ([`8084233`](https://github.com/anaticulae/formulero/commit/8084233c0cf2f6df144adb637ff463f76462a2fc))
+
+- **geometry**: Add vertical layout split formula detector
+  ([`2b26797`](https://github.com/anaticulae/formulero/commit/2b26797f84d5102926bf442f5691f7b894a7ffa6))
+
+- **math**: Add option to change layout resolver
+  ([`62430c1`](https://github.com/anaticulae/formulero/commit/62430c1bede51a0f2b6598b536a1233e9452b20d))
+
+- **math**: Add simple label detector
+  ([`f5d788c`](https://github.com/anaticulae/formulero/commit/f5d788c948de7248d9f5fbaab4f99fe5794e3666))
+
+- **math**: Extend label extractor
+  ([`3792aeb`](https://github.com/anaticulae/formulero/commit/3792aeb76751ac8a3874066e2fbac5cd2d70b104))
+
+- **oneline**: Separate label from formula if possible
+  ([`130c3fe`](https://github.com/anaticulae/formulero/commit/130c3fe1fb86319846a17c629e0bd40ed465be8c))
+
+### Refactoring
+
+- **cluster**: Move to separate strategy
+  ([`c5405dc`](https://github.com/anaticulae/formulero/commit/c5405dcc92f0972dfa68e85dbfc10370b55dc455))
+
+- **cluster**: Shorten naming
+  ([`94c1009`](https://github.com/anaticulae/formulero/commit/94c100969fefbf5ff01d47ad095081db11952070))
+
+- **config**: Move config to separate file
+  ([`b0e454c`](https://github.com/anaticulae/formulero/commit/b0e454cb770fceecd5930fd0bd82e03c913dfd23))
+
+### Testing
+
+- **refactor**: Shorten test code
+  ([`a104b54`](https://github.com/anaticulae/formulero/commit/a104b54e6bc063b72ca2a732aa4c2f022a5a9861))
+
+- **refactor**: Simplify test code
+  ([`9cc1cb5`](https://github.com/anaticulae/formulero/commit/9cc1cb5cc9541c1befd8a5f32c62b9d7b157e95b))
+
+- **validate**: Shorten code
+  ([`daf2358`](https://github.com/anaticulae/formulero/commit/daf2358998aca54e231955e2ff9695f393c89f83))
+
+- **validate**: Validate home050
+  ([`434b67e`](https://github.com/anaticulae/formulero/commit/434b67e72b51493de0398687850959f329b86ccb))
+
+- **validate**: Validate master116
+  ([`043e962`](https://github.com/anaticulae/formulero/commit/043e9622fc86bed583524ce4bf596977c767ba16))
+
+
+## v0.3.0 (2021-11-12)
+
+### Chores
+
+- **requirements**: Upgrade requirements.txt
+  ([`172277b`](https://github.com/anaticulae/formulero/commit/172277bfca1491a2cadbe3e57c3c6ed946866a9a))
+
+### Code Style
+
+- **config**: Add missing copyright header
+  ([`bfc20e2`](https://github.com/anaticulae/formulero/commit/bfc20e211f744c26488c1385ebbff62765fbae3d))
+
+### Features
+
+- **math**: Assign labels to math formula
+  ([`cfd4049`](https://github.com/anaticulae/formulero/commit/cfd4049beed0010f302718e0e3cc7b0f9d1dc1b5))
+
+- **math**: Collect labels and add formula/label merge structure
+  ([`e9a8038`](https://github.com/anaticulae/formulero/commit/e9a8038978337645b17520881a3319913f7f686b))
+
+### Refactoring
+
+- **math**: Clarify code
+  ([`fa42482`](https://github.com/anaticulae/formulero/commit/fa42482eee859ac13b66be450b1342bb6193e527))
+
+### Testing
+
+- **diss143**: Add validation infrastructure
+  ([`3307ca8`](https://github.com/anaticulae/formulero/commit/3307ca8f307ca25941c111d1c3bf009e222bbc77))
+
+- **fix**: Do not use installed application
+  ([`c5b3a87`](https://github.com/anaticulae/formulero/commit/c5b3a87df5df8a06b577e9785a1b58cafacdbd78))
+
+- **serializeraw**: Add developer hint
+  ([`91f7a78`](https://github.com/anaticulae/formulero/commit/91f7a78d325c9a1b46a6f00aef51aa4e8de60e1c))
+
+
+## v0.2.2 (2021-11-11)
+
+### Bug Fixes
+
+- **cli**: Remove magic parameter
+  ([`7722133`](https://github.com/anaticulae/formulero/commit/77221336bc622638283db663071bd3e9ce0ab1ab))
+
+### Chores
+
+- **requirements**: Add configo
+  ([`f543067`](https://github.com/anaticulae/formulero/commit/f543067582a7fc2ff8b9ac1fb3815ff1ff41f108))
+
+- **requirements**: Upgrade requirements.txt
+  ([`67abdd5`](https://github.com/anaticulae/formulero/commit/67abdd54edf60cfb245f2ebda12559d58644ee89))
+
+- **requirements**: Upgrade requirements.txt
+  ([`21dd091`](https://github.com/anaticulae/formulero/commit/21dd091b715e5755dcea9fb68cb8ac2ce72aeb10))
+
+### Features
+
+- **math**: Introduce real holy values
+  ([`3601c7e`](https://github.com/anaticulae/formulero/commit/3601c7ecf0e25d443aceccab2252e2bd6a545d25))
+
+
+## v0.2.1 (2021-09-24)
+
+### Chores
+
+- **requirements**: Upgrade requirements.txt
+  ([`0f9bd20`](https://github.com/anaticulae/formulero/commit/0f9bd20b0457f72fd3977ced36ffad0d27371361))
+
+### Features
+
+- **math**: Skip table line as valid formula
+  ([`bc6cb6c`](https://github.com/anaticulae/formulero/commit/bc6cb6cc445c2b101fe9e080a17c3e87ccb5a96d))
+
+
+## v0.2.0 (2021-08-25)
+
+### Chores
+
+- **project**: Move project config
+  ([`addaefb`](https://github.com/anaticulae/formulero/commit/addaefb91c08dcff93e58b0b241077b77a4c0bde))
+
+- **setup**: Cleanup setup file
+  ([`e028548`](https://github.com/anaticulae/formulero/commit/e0285482fd65e3ba1550541ec50958c89406f0e4))
+
+### Features
+
+- **cli**: Add renaming to avoid breaking rawmaker interface
+  ([`6c8fd2c`](https://github.com/anaticulae/formulero/commit/6c8fd2c788d1cea44b5e27b5eb93ba8a0acd5341))
+
+- **decide**: Add oneline to decider step
+  ([`c883e3d`](https://github.com/anaticulae/formulero/commit/c883e3d40075f50c80d8330e1a06bef7f669cba2))
+
+- **feature**: Add decide step to select best formulas
+  ([`79b256b`](https://github.com/anaticulae/formulero/commit/79b256b37c0af61c7469d154b5ff082f5645aa54))
+
+- **math**: Add oneline config
+  ([`fbc12e0`](https://github.com/anaticulae/formulero/commit/fbc12e0330928e2abc76066208cfa598979f2b60))
+
+- **math**: Add option to change layout config
+  ([`b81b02a`](https://github.com/anaticulae/formulero/commit/b81b02a39348142de8ccdc296da305efb93f627b))
+
+- **oneline**: Add oneline formula step
+  ([`2ca4814`](https://github.com/anaticulae/formulero/commit/2ca4814495fff546e6a9bd3a63c35cc7c26a57d3))
+
+### Refactoring
+
+- **move**: Simplify text package
+  ([`3f22176`](https://github.com/anaticulae/formulero/commit/3f221760a5d61aafa8caf3fcebde9a20d3d5e417))
+
+### Testing
+
+- **enable**: Enable xpassed test
+  ([`20daf18`](https://github.com/anaticulae/formulero/commit/20daf18e54ed2bd1d43470463e03145be7fda6f8))
+
+
+## v0.1.0 (2021-08-24)
+
+### Chores
+
+- **requirements**: Add dev requirements
+  ([`44c2a9f`](https://github.com/anaticulae/formulero/commit/44c2a9f3ae7d61dcd51161babe4168cb4963899d))
+
+- **requirements**: Add rawmaker
+  ([`6619cab`](https://github.com/anaticulae/formulero/commit/6619caba424edb65049034fa0c8809475ac13e11))
+
+- **requirements**: Upgrade requirements.txt
+  ([`0954815`](https://github.com/anaticulae/formulero/commit/0954815aa6c74424950ea94c1d270281104186c9))
+
+### Code Style
+
+- **imports**: Organize imports
+  ([`a7deb9a`](https://github.com/anaticulae/formulero/commit/a7deb9a3bbd0d44fa3d1d925c0b3ed512aabe21f))
+
+### Features
+
+- **cli**: Add basic cli infrastructure
+  ([`eccc8a3`](https://github.com/anaticulae/formulero/commit/eccc8a30b4feaffd02c109430dcc4913b4c1ca4b))
+
+- **move**: Move code from rawmaker
+  ([`2835393`](https://github.com/anaticulae/formulero/commit/283539331e81bed382e19645d48268e523a3279b))
+
+### Refactoring
+
+- **test**: Simplify code
+  ([`35fa42c`](https://github.com/anaticulae/formulero/commit/35fa42cbd26c36344a416a597b1885e619496cb8))
+
+### Testing
+
+- **move**: Move tests from rawmaker
+  ([`48f2723`](https://github.com/anaticulae/formulero/commit/48f2723cca437f48357698a94c43381f66738348))
+
+
+## v0.0.0 (2021-08-02)
+
+- Initial Release
