@@ -7,7 +7,7 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import power
+import hoverpower
 import rawmaker.reader
 
 import formulero.config
@@ -15,7 +15,7 @@ import formulero.features.text
 
 
 def test_master075_no_math():
-    source = power.MASTER075_PDF
+    source = hoverpower.MASTER075_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(
             pdf,

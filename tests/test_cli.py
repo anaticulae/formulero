@@ -7,20 +7,20 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import power
-import utilatest
+import hoverpower
+import utilotest
 
 import tests
 
 
-@utilatest.longrun
+@utilotest.longrun
 def test_cli_run(td, mp):  # pylint:disable=W0613
-    source = power.HOME050_PDF
+    source = hoverpower.HOME050_PDF
     tests.run(f'-i {source}', mp=mp)
 
 
 def test_master116page23(td, mp):  # pylint:disable=W0613
     """Detect four formula groups."""
-    source = power.MASTER116_PDF
+    source = hoverpower.MASTER116_PDF
     formulas = tests.oneline(source, pages=23, mp=mp)
     assert len(formulas) == 4

@@ -10,7 +10,7 @@
 import iamraw
 import pdfinfo.pages
 import serializeraw
-import utila
+import utilo
 
 import formulero.quality
 
@@ -43,7 +43,7 @@ def work(
 
 def decide(oneline, text, vspace) -> iamraw.PageContentRawFormulas:
     result = []
-    for page, (txt, one, vsp) in utila.sync_pages((text, oneline, vspace)):
+    for page, (txt, one, vsp) in utilo.sync_pages((text, oneline, vspace)):
         data = txt, one, vsp
         content = bestone(data)
         current = iamraw.PageContentRawFormula(
@@ -71,7 +71,7 @@ def bestone(items):
 def pagecount(pdf: str, pages: tuple) -> int:
     counted = pdfinfo.pages.determine(pdf)
     result = len([
-        page for page in utila.rlist(counted)
-        if not utila.should_skip(page, pages=pages)
+        page for page in utilo.rlist(counted)
+        if not utilo.should_skip(page, pages=pages)
     ])
     return result

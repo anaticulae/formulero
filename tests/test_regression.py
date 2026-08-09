@@ -7,7 +7,7 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import power
+import hoverpower
 
 import tests
 
@@ -17,5 +17,5 @@ def test_diss272_formula_load(td, mp):  # pylint:disable=W0613
     one char long."""
     # TODO: REMOVE THIS TEST AFTER FIXING FORMULA PARSER
     # TODO: REMOVE UTILA PARSE_TUPLE PATCH LATER
-    loaded = tests.text(power.DISS272_PDF, 201, mp=mp)
+    loaded = tests.text(hoverpower.DISS272_PDF, 201, mp=mp)
     assert len(loaded) > 10

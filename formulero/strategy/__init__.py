@@ -9,12 +9,12 @@
 
 import re
 
-import configo
-import utila
+import configos
+import utilo
 
-SPECIAL_RATE_LENGTH_MIN = configo.HV_INT_PLUS(default=18)
+SPECIAL_RATE_LENGTH_MIN = configos.HV_INT_PLUS(default=18)
 
-SPECIAL_RATE_ALPHARATE_MIN = configo.HV_PERCENT_PLUS(default=80)
+SPECIAL_RATE_ALPHARATE_MIN = configos.HV_PERCENT_PLUS(default=80)
 
 NO_FORMULA = r'\([ ]{0,2}\d{1,2}[ ]{0,2}\.[ ]{0,2}\d{1,2}[ ]{0,2}\)'
 
@@ -54,7 +54,7 @@ def isformula(text: str, length_max: int = 100) -> bool:
     return False
 
 
-LABEL = utila.compiles(r"""
+LABEL = utilo.compiles(r"""
     \(
         (
             GL\.\d{1,2}|
@@ -62,9 +62,9 @@ LABEL = utila.compiles(r"""
         )
     \)
 """)
-LABEL_ATEND = utila.compiles(f'({LABEL.pattern})' + '$')
+LABEL_ATEND = utilo.compiles(f'({LABEL.pattern})' + '$')
 
-LABEL_SIMPLE = utila.compiles(r"""
+LABEL_SIMPLE = utilo.compiles(r"""
     \d{1,2}[ ]?\-[ ]?\d{1,3}
 """)
 
@@ -86,11 +86,11 @@ def islabel(text: str) -> bool:
     return False
 
 
-VALUE_ASSIGNMENT = utila.compiles(r'\b[a-z]\=\d')
+VALUE_ASSIGNMENT = utilo.compiles(r'\b[a-z]\=\d')
 
 # "Unicode set for Arabic Unicode Character Range"
 # _ranges = [(0x0600, 0x061b), (0x061e, 0x06ff), (0x0700, 0x077f),]
-ARABIC = ''.join(chr(item) for item in utila.rlist(0x0600, 0x077f))
+ARABIC = ''.join(chr(item) for item in utilo.rlist(0x0600, 0x077f))
 
 
 def special_rate(text: str) -> bool:
@@ -98,13 +98,13 @@ def special_rate(text: str) -> bool:
     >>> special_rate('d=1−rmaximalzeDistanz.')
     False
     """
-    if '=' in text and '−' in text and utila.parse_ints(text):
+    if '=' in text and '−' in text and utilo.parse_ints(text):
         return False
     if len(text) < SPECIAL_RATE_LENGTH_MIN:
         return False
     if VALUE_ASSIGNMENT.search(text):
         return False
-    alpharate = utila.char_rate(text, special=ARABIC)
+    alpharate = utilo.char_rate(text, special=ARABIC)
     if alpharate > SPECIAL_RATE_ALPHARATE_MIN:
         return True
     return False
@@ -154,7 +154,7 @@ def no_formula(text: str) -> bool:  # pylint:disable=R0911
     if re.match(r'\([A-Z]\)', text, re.IGNORECASE):
         # (a) (b)
         return True
-    years = [year for year in utila.parse_ints(text) if 1950 < year < 2030]
+    years = [year for year in utilo.parse_ints(text) if 1950 < year < 2030]
     if len(years) >= 2:
         return True
     if AUTHOR_YEAR.search(text):
@@ -164,8 +164,8 @@ def no_formula(text: str) -> bool:  # pylint:disable=R0911
     return False
 
 
-AUTHOR_YEAR = utila.compiles(r'[A-Z]{4,12}[ ]{0,2}\,[ ]{0,2}\d{2,4}')
-AUTHOR = utila.compiles(r'et[ ]al\.')
+AUTHOR_YEAR = utilo.compiles(r'[A-Z]{4,12}[ ]{0,2}\,[ ]{0,2}\d{2,4}')
+AUTHOR = utilo.compiles(r'et[ ]al\.')
 
 
 def math_character(text: str) -> bool:  # pylint:disable=too-many-return-statements

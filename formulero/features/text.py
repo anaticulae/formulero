@@ -14,7 +14,7 @@ import pdfminer.pdfinterp
 import pdfminer.pdfpage
 import rawmaker.reader
 import serializeraw
-import utila
+import utilo
 
 import formulero.math
 
@@ -42,7 +42,7 @@ def extract_content(
     )
     interpreter = pdfminer.pdfinterp.PDFPageInterpreter(device.rsrcmgr, device)
     # Processing layout
-    with utila.SkipCollector(pages) as collector:
+    with utilo.SkipCollector(pages) as collector:
         pdfpages = pdfminer.pdfpage.PDFPage.create_pages(document)
         for index, page in enumerate(pdfpages):
             if collector.skip(index):

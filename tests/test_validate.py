@@ -10,34 +10,34 @@
 import functools
 import os
 
-import power
+import hoverpower
 import pytest
 import serializeraw
-import utila
-import utilatest
+import utilo
+import utilotest
 
 import formulero
 import tests
 
 ARCHIVE = os.path.join(formulero.ROOT, 'tests/expected')
-night = utilatest.nightly
+night = utilotest.nightly
 
 
 # yapf:disable
 @pytest.mark.parametrize('source, pages', [
-    pytest.param(power.BACHELOR076_PDF, ':', id='bachelor076', marks=night),
-    pytest.param(power.DISS143_PDF, '27', id='diss143'),
-    pytest.param(power.DISS178_PDF, ':', id='diss178', marks=night),
-    pytest.param(power.HOME050_PDF, '31', id='home50'),
-    pytest.param(power.MASTER031_PDF, '3:26', id='master031'),
-    pytest.param(power.MASTER072_PDF, ':', id='master072'),
-    pytest.param(power.MASTER075_PDF, ':', id='master075', marks=night),
-    pytest.param(power.MASTER116_PDF, ':', id='master116', marks=night),
-    pytest.param(power.MASTER193_PDF, ':', id='master193', marks=night),
-    pytest.param(power.MASTER089_PDF, ':', id='master089', marks=night),
+    pytest.param(hoverpower.BACHELOR076_PDF, ':', id='bachelor076', marks=night),
+    pytest.param(hoverpower.DISS143_PDF, '27', id='diss143'),
+    pytest.param(hoverpower.DISS178_PDF, ':', id='diss178', marks=night),
+    pytest.param(hoverpower.HOME050_PDF, '31', id='home50'),
+    pytest.param(hoverpower.MASTER031_PDF, '3:26', id='master031'),
+    pytest.param(hoverpower.MASTER072_PDF, ':', id='master072'),
+    pytest.param(hoverpower.MASTER075_PDF, ':', id='master075', marks=night),
+    pytest.param(hoverpower.MASTER116_PDF, ':', id='master116', marks=night),
+    pytest.param(hoverpower.MASTER193_PDF, ':', id='master193', marks=night),
+    pytest.param(hoverpower.MASTER089_PDF, ':', id='master089', marks=night),
 ])
 # yapf:enable
-@utilatest.longrun
+@utilotest.longrun
 def test_validate(source, pages, td, mp):
     runtimer = Evaluate(
         source,
@@ -48,7 +48,7 @@ def test_validate(source, pages, td, mp):
     runtimer.evaluate()
 
 
-class Evaluate(utilatest.BaseLiner):
+class Evaluate(utilotest.BaseLiner):
 
     def __init__(self, source, pages, workdir, mp):
         super().__init__(
@@ -65,7 +65,7 @@ class Evaluate(utilatest.BaseLiner):
     def load_formulas(self, _):  # pylint:disable=W0613,R0201
         path = self.workdir.join('rawmaker__formula_formula.yaml')
         loaded = serializeraw.load_rawformulas(path)
-        flatten = utila.flatten_content(loaded)
+        flatten = utilo.flatten_content(loaded)
         return flatten
 
     def raw(self, value):
@@ -73,5 +73,5 @@ class Evaluate(utilatest.BaseLiner):
         for formula in value:
             pagenr = str(formula.page).zfill(3)
             result.append(f'{pagenr} {formula.raw}')
-        result: str = utila.NEWLINE.join(result)
+        result: str = utilo.NEWLINE.join(result)
         return result

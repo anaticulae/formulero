@@ -7,11 +7,11 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import configo
+import configos
 import iamraw
 import pdfminer.layout
 import rawmaker.converter.basic
-import utila
+import utilo
 
 import formulero.config
 import formulero.strategy.cluster
@@ -36,7 +36,7 @@ class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
         super().receive_layout(ltpage)
         content = []
         for item in ltpage:
-            rendered = utila.pass_required(
+            rendered = utilo.pass_required(
                 self.layout_resolve,
                 item=item,
                 pagenumber=ltpage.pageid,
@@ -44,7 +44,7 @@ class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
             if not rendered:
                 continue
             content.extend(rendered)
-        formulas = utila.pass_required(
+        formulas = utilo.pass_required(
             self.merge_strategy,
             items=content,
             xdiff_max=self.xdiff_max,
@@ -65,7 +65,7 @@ class MathConverter(rawmaker.converter.basic.FlippedLayoutAnalyzer):
         return result
 
 
-RENDER_PAGECONTENT_ALPHARATE_MAX = configo.HV_PERCENT_PLUS(default=50)
+RENDER_PAGECONTENT_ALPHARATE_MAX = configos.HV_PERCENT_PLUS(default=50)
 
 
 def render_pagecontent(item, pagenumber):
@@ -92,11 +92,11 @@ def render_pagecontent(item, pagenumber):
     for char in content._objs:  # pylint:disable=W0212
         if isinstance(char, pdfminer.layout.LTAnno):
             continue
-        location = utila.roundme(tuple(char.bbox))
+        location = utilo.roundme(tuple(char.bbox))
         text = char._text  # pylint:disable=W0212
-        size = utila.roundme(char.size)
+        size = utilo.roundme(char.size)
         if not text:
-            utila.debug(f'empty char: {pagenumber} {location} {size}')
+            utilo.debug(f'empty char: {pagenumber} {location} {size}')
             continue
         if len(text) == 1:
             result.append((location, size, text))

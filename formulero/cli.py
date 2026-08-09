@@ -7,39 +7,39 @@
 # be prosecuted under federal law. Its content is company confidential.
 #==============================================================================
 
-import utila
+import utilo
 
 import formulero
 
 WORKPLAN = [
-    utila.create_step(
+    utilo.create_step(
         'text',
         [
-            utila.Pattern('*', 'pdf'),
+            utilo.Pattern('*', 'pdf'),
         ],
         ('text',),
     ),
-    utila.create_step(
+    utilo.create_step(
         'oneline',
         [
-            utila.Pattern('*', 'pdf'),
+            utilo.Pattern('*', 'pdf'),
         ],
         ('oneline',),
     ),
-    utila.create_step(
+    utilo.create_step(
         'vspace',
         [
-            utila.Pattern('*', 'pdf'),
+            utilo.Pattern('*', 'pdf'),
         ],
         ('vspace',),
     ),
-    utila.create_step(
+    utilo.create_step(
         'decide',
         [
-            utila.Pattern('*', 'pdf'),
-            utila.ResultFile(producer='formulero', name='oneline_oneline'),
-            utila.ResultFile(producer='formulero', name='text_text'),
-            utila.ResultFile(producer='formulero', name='vspace_vspace'),
+            utilo.Pattern('*', 'pdf'),
+            utilo.ResultFile(producer='formulero', name='oneline_oneline'),
+            utilo.ResultFile(producer='formulero', name='text_text'),
+            utilo.ResultFile(producer='formulero', name='vspace_vspace'),
         ],
         ('decide',),
     ),
@@ -47,11 +47,11 @@ WORKPLAN = [
 
 
 def main():
-    utila.featurepack(
+    utilo.featurepack(
         workplan=WORKPLAN,
         root=formulero.ROOT,
         featurepackage='formulero.features',
-        config=utila.FeaturePackConfig(
+        config=utilo.FeaturePackConfig(
             description=formulero.DESCRIPTION,
             multiprocessed=True,
             name=formulero.PROCESS,
@@ -69,7 +69,7 @@ def rename(path):
     if not isinstance(path, str):
         path = [rename(item) for item in path]
         return path
-    path = utila.rreplace(
+    path = utilo.rreplace(
         path,
         pattern='formulero__decide_decide',
         replace='rawmaker__formula_formula',

@@ -10,14 +10,14 @@
 import collections
 import statistics
 
-import configo
-import utila
+import configos
+import utilo
 
-FORMULA_PERPAGE_MAX = configo.HV_INT_PLUS(default=18)
+FORMULA_PERPAGE_MAX = configos.HV_INT_PLUS(default=18)
 
-FORMULA_PERPAGE_MEAN = configo.HV_FLOAT_PLUS(default=5.0)
+FORMULA_PERPAGE_MEAN = configos.HV_FLOAT_PLUS(default=5.0)
 
-FORMULA_COUNT_MIN = configo.HolyTable(items=(
+FORMULA_COUNT_MIN = configos.HolyTable(items=(
     (0, 1),
     (5, 5),
     (10, 10),
@@ -34,15 +34,15 @@ def quality(items: list, pagecount: int) -> list:
         return []
     formula_count_min = FORMULA_COUNT_MIN(pagecount)
     if sum(counted) < formula_count_min:
-        utila.debug(f'too few formulas: {sum(counted)}, skip result')
+        utilo.debug(f'too few formulas: {sum(counted)}, skip result')
         return []
     maxed = max(counted)
     if maxed > FORMULA_PERPAGE_MAX:
-        utila.error(f'too many formula max: {maxed} | {counted}')
+        utilo.error(f'too many formula max: {maxed} | {counted}')
         return []
     mean = statistics.mean(counted)
     if mean > FORMULA_PERPAGE_MEAN:
-        utila.error(f'formula mean: {mean} | {counted}')
+        utilo.error(f'formula mean: {mean} | {counted}')
         return []
     if isbad(items):
         return []
@@ -58,15 +58,15 @@ def count(items):
 
 
 def isbad(items):
-    formulas = utila.flatten_content(items)
+    formulas = utilo.flatten_content(items)
     bads = [item for item in formulas if bad(item.raw)]
-    rate = utila.rate_rel(bads, formulas)
+    rate = utilo.rate_rel(bads, formulas)
     if rate > 0.5:
         return True
     return False
 
 
-YEAR = utila.compiles(r"""\(\d{4}\)""")
+YEAR = utilo.compiles(r"""\(\d{4}\)""")
 
 
 def bad(text: str) -> bool:

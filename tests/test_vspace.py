@@ -7,9 +7,9 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import power
+import hoverpower
 import rawmaker.reader
-import utila
+import utilo
 
 import formulero.config
 import formulero.features.text
@@ -18,7 +18,7 @@ import formulero.strategy.vspace
 
 
 def test_master116page22():
-    with rawmaker.reader.read(power.MASTER116_PDF) as pdf:
+    with rawmaker.reader.read(hoverpower.MASTER116_PDF) as pdf:
         formulas = formulero.features.text.extract_content(
             pdf,
             pages=(22,),
@@ -26,5 +26,5 @@ def test_master116page22():
             merge_strategy=formulero.strategy.vspace.select_formulas,
             layout_resolve=formulero.math.render_noconvert,
         )
-    formulas = utila.flatten_content(formulas)
+    formulas = utilo.flatten_content(formulas)
     assert len(formulas) == 4

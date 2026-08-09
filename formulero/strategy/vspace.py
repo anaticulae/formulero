@@ -8,7 +8,7 @@
 # =============================================================================
 
 import pdfminer.layout
-import utila
+import utilo
 
 import formulero.config
 import formulero.math
@@ -46,7 +46,7 @@ def detect_group(lines: list, pagenumber: int) -> list:
         # skip group if some line contains no formula, decrease false
         # positive detection
         return None
-    result = utila.flat(result)
+    result = utilo.flat(result)
     return result
 
 
@@ -62,7 +62,7 @@ def groupby_vspace(items, vspace_max: float = 5.0):
         ))
     ]
     if not items:
-        utila.debug(f'only whitespaces: {before}')
+        utilo.debug(f'only whitespaces: {before}')
         return []
     # TODO: REPLACE WITH UTILA CODE
     result = [[items[0]]]

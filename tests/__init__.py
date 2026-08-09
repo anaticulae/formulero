@@ -10,22 +10,22 @@
 import functools
 
 import serializeraw
-import utila
-import utilatest
+import utilo
+import utilotest
 
 import formulero
 import formulero.cli
 
 #pylint: disable=invalid-name
 run = functools.partial(
-    utilatest.run_command,
+    utilotest.run_command,
     main=formulero.cli.main,
     process=formulero.PROCESS,
     expect=True,
 )
 
 failure = functools.partial(
-    utilatest.run_command,
+    utilotest.run_command,
     main=formulero.cli.main,
     process=formulero.PROCESS,
     expect=False,
@@ -36,7 +36,7 @@ def oneline(source: str, pages: str, mp, flat: bool = True):
     run(f'-i {source} --pages={pages} --oneline', mp=mp)
     result = serializeraw.load_rawformulas('formulero__oneline_oneline.yaml')
     if flat:
-        result = utila.flatten_content(result)
+        result = utilo.flatten_content(result)
     return result
 
 
@@ -44,5 +44,5 @@ def text(source: str, pages: str, mp, flat: bool = True):
     run(f'-i {source} --pages={pages} --text', mp=mp)
     result = serializeraw.load_rawformulas('formulero__text_text.yaml')
     if flat:
-        result = utila.flatten_content(result)
+        result = utilo.flatten_content(result)
     return result

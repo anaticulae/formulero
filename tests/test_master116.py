@@ -7,11 +7,11 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import power
+import hoverpower
 import pytest
 import rawmaker.reader
-import utila
-import utilatest
+import utilo
+import utilotest
 
 import formulero.config
 import formulero.features.text
@@ -54,21 +54,21 @@ import tests
     ),
 ])
 def test_master116_page_x(page, expected):
-    source = power.MASTER116_PDF
+    source = hoverpower.MASTER116_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=page)
     assert extracted
-    content = utila.select_content(extracted, page=page)
+    content = utilo.select_content(extracted, page=page)
     raw = raw_formula(content)
     assert raw == expected
 
 
 def test_master116_page23_multiple_lines():
-    source = power.MASTER116_PDF
+    source = hoverpower.MASTER116_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=23)
     assert extracted
-    content = utila.select_content(extracted, page=23)
+    content = utilo.select_content(extracted, page=23)
     raw = raw_formula(content)
     expected = [
         '𝐹𝑊=𝐹𝐿+𝐹𝑅+𝐹𝑆𝑡+𝐹𝐴,(2.5)',
@@ -83,17 +83,17 @@ def raw_formula(formulas) -> list:
     return [''.join([char.value for char in formula]) for formula in formulas]
 
 
-@utilatest.longrun
+@utilotest.longrun
 def test_master116_zero_math():
-    source = power.MASTER116_PDF
-    pages = utila.rtuple(0, 22)
+    source = hoverpower.MASTER116_PDF
+    pages = utilo.rtuple(0, 22)
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=pages)
     assert not extracted
 
 
 def test_oneline_split_labels(td, mp):  # pylint:disable=W0613
-    source = power.MASTER116_PDF
+    source = hoverpower.MASTER116_PDF
     loaded = tests.oneline(source, 22, mp)
     assert len(loaded) == 4
     assert all(item.label for item in loaded)

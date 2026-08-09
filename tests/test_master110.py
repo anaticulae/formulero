@@ -7,30 +7,30 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import power
+import hoverpower
 import pytest
 import rawmaker.reader
 import serializeraw
-import utila
+import utilo
 
 import formulero.features.text
 
 
 def test_master110_page28_48():
-    source = power.MASTER110_PDF
+    source = hoverpower.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=(28, 48))
-    page28 = utila.select_content(extracted, page=28)
+    page28 = utilo.select_content(extracted, page=28)
     assert len(page28) == 1
-    page48 = utila.select_content(extracted, page=48)
+    page48 = utilo.select_content(extracted, page=48)
     assert len(page48) == 4  # NOT VALIDATED
 
 
 def test_master110_page29():
-    source = power.MASTER110_PDF
+    source = hoverpower.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=29)
-    page29 = utila.select_content(extracted, page=29)
+    page29 = utilo.select_content(extracted, page=29)
     assert len(page29) == 2
     assert page29[0].page == 29
     assert page29[1].page == 29
@@ -41,7 +41,7 @@ def test_master110_page62_83():
 
     HINT: Don't know why empty characters are generated.
     """
-    source = power.MASTER110_PDF
+    source = hoverpower.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=(62, 83))
     dumped = serializeraw.dump_rawformulas(extracted)
@@ -51,7 +51,7 @@ def test_master110_page62_83():
 
 
 def test_master110_page67():
-    source = power.MASTER110_PDF
+    source = hoverpower.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=67)
 
@@ -61,7 +61,7 @@ def test_master110_page67():
 
 @pytest.mark.xfail(reason='improve math parser')
 def test_master110_page59():
-    source = power.MASTER110_PDF
+    source = hoverpower.MASTER110_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=59)
     formulas = extracted[0].content

@@ -7,21 +7,21 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import configo
+import configos
 import iamraw
-import utila
+import utilo
 
 import formulero.strategy
 
-FORMULAS_ELEMENTS_MIN = configo.HV_INT_PLUS(default=20)
+FORMULAS_ELEMENTS_MIN = configos.HV_INT_PLUS(default=20)
 
-GROUPBY_XDIFF_MAX = configo.HV_FLOAT_PLUS(default=150.0)
+GROUPBY_XDIFF_MAX = configos.HV_FLOAT_PLUS(default=150.0)
 
-FORMULA_LABEL_DIFF_MAX = configo.HV_FLOAT_PLUS(default=4.0)
+FORMULA_LABEL_DIFF_MAX = configos.HV_FLOAT_PLUS(default=4.0)
 
 
 def select_formulas(items, pagenumber: int, xdiff_max: float = 35.0):
-    clustered = utila.same_line_cluster(
+    clustered = utilo.same_line_cluster(
         items,
         max_diff=FORMULAS_ELEMENTS_MIN,
         min_elements=1,
@@ -29,16 +29,16 @@ def select_formulas(items, pagenumber: int, xdiff_max: float = 35.0):
     )
 
     def bounding(cluster):
-        bounds = utila.rect_max([item[0] for item in cluster])
+        bounds = utilo.rect_max([item[0] for item in cluster])
         return bounds
 
     # merge single cluster to group them to bigger formula
-    merged = utila.rect_intersecting_cluster(  # pylint:disable=E1101
+    merged = utilo.rect_intersecting_cluster(  # pylint:disable=E1101
         clustered,
         bounding=bounding,
     )
     clustered = [
-        item[0] if len(item) == 1 else utila.flat(item) for item in merged
+        item[0] if len(item) == 1 else utilo.flat(item) for item in merged
     ]
     labels = []
     formulas = []
@@ -69,7 +69,7 @@ def groupby_xdiff(items, xdiff_max: float = GROUPBY_XDIFF_MAX):
     for char in items[1:]:
         before = result[-1][-1][0][2]  # x1
         current = char[0][0]  # x0
-        if utila.near(before, current, diff=xdiff_max):
+        if utilo.near(before, current, diff=xdiff_max):
             result[-1].append(char)
         else:
             result.append([char])
@@ -94,7 +94,7 @@ def assign_label(formulas, labels):
         expected = (formula.bounding[1], formula.bounding[3])
         for label in labels:
             current = (label.bounding[1] + label.bounding[3]) / 2
-            if not utila.isinside(
+            if not utilo.isinside(
                     current,
                     expected[0],
                     expected[1],

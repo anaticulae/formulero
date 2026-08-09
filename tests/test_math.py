@@ -7,25 +7,25 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import power
+import hoverpower
 import rawmaker.reader
 import serializeraw
-import utila
+import utilo
 
 import formulero.features.text
 import tests
 
 
 def test_homework50_page8():
-    source = power.HOME050_PDF
+    source = hoverpower.HOME050_PDF
     with rawmaker.reader.read(source) as pdf:
         extracted = formulero.features.text.extract_content(pdf, pages=8)
-    formula = utila.select_content(extracted, page=8)
+    formula = utilo.select_content(extracted, page=8)
     assert len(formula) == 3  # VALIDATED
 
 
 def test_dump_and_load_formula(td, mp):  # pylint:disable=W0613
-    source = power.BACHELOR090_PDF
+    source = hoverpower.BACHELOR090_PDF
     loaded = tests.text(source, 51, mp=mp, flat=False)
     assert len(loaded) == 1
     dumped = serializeraw.dump_rawformulas(loaded)
@@ -34,7 +34,7 @@ def test_dump_and_load_formula(td, mp):  # pylint:disable=W0613
 
 
 def test_label_diss143page27(td, mp):  # pylint:disable=W0613
-    source = power.DISS143_PDF
+    source = hoverpower.DISS143_PDF
     loaded = tests.text(source, 27, mp=mp)
     formulas = [formula.raw for formula in loaded]
     assert len(formulas) == 2
